@@ -23,10 +23,12 @@ In ChatGPT, add "on a transparent background, PNG" to the prompt, or remove the 
 ### Prompts
 
 **lily-bg**
-> Fine-art still life photograph, tall white calla lilies with long green stems against a deep black background, soft directional light from the upper left, rich shadows, moody and elegant, lots of dark empty space in the middle and lower half for text, vertical 9:16, no text.
+> Fine-art still-life photograph in the style of a Dutch master painting: three tall white calla lilies with long, smooth, dark-green stems against a pure deep black background. One large calla bloom in the upper left corner, partly cut off by the frame, its petal curling open and lit softly from the upper left, showing the yellow spadix inside. Two more stems rise from the bottom of the frame and cross diagonally, one with a closed bud near the top right edge. Big wide leaves at the bottom left, almost lost in shadow. Dramatic low-key lighting, rich shadows, velvety texture, photorealistic, sharp focus, subtle film grain. Keep the centre of the image dark and fairly empty (text goes there). Vertical 9:16, 1080 x 1920. No text, no people, no vase, no border.
 
 **envelope**
-> Photograph of a single cream linen wedding envelope seen straight on, flap closed, a delicate white lace trim along the edge of the flap, soft studio light, centred, on a transparent background, no text, no monogram.
+> Photorealistic product photo of an empty wedding envelope seen straight on and perfectly flat, landscape 4:3. The envelope is made of translucent frosted vellum paper in soft ivory, slightly see-through. The flap is closed and points down to the centre, and both edges of the flap are trimmed with wide, delicate ivory Chantilly lace with a scalloped floral edge. No monogram, no text, no seal, no shadow on the background. Soft even studio light. Transparent background, PNG.
+
+The page puts your RH logo and "Click envelope to open" on the envelope itself, so the image must stay plain.
 
 **lace-card**
 > A square translucent cream lace doily card with scalloped edges and fine floral lace pattern, slightly see-through, seen straight on, on a transparent background, no text.

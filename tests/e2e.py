@@ -22,7 +22,7 @@ class Page:
         self.pg.goto(URL); self.pg.wait_for_timeout(300)
     def _route(self, route):
         u = route.request.url
-        if 'fonts.g' in u: return route.abort()
+        if 'fonts.g' in u or 'jsdelivr' in u: return route.abort()
         if 'supabase.co' not in u: return route.continue_()
         r = route.request
         if r.method == 'POST':
@@ -235,6 +235,24 @@ def whatsapp_preview_tags(b):
     p = Page(b)
     assert p.pg.get_attribute('meta[property="og:title"]', 'content') == 'Ruzzidan & Husnina'
     assert '3 July 2027' in p.pg.get_attribute('meta[property="og:description"]', 'content')
+    p.close()
+
+# ---------- Cover round 2 ----------
+@case
+def monogram_uses_couple_logo(b):
+    p = Page(b)
+    n = p.pg.evaluate("[...document.querySelectorAll('.mono-logo')].filter(e => getComputedStyle(e).webkitMaskImage.includes('data:image/png')).length")
+    assert n == 3, n
+    assert p.pg.locator('#envelope .mono-logo').count() == 1
+    assert p.pg.locator('#contact .mono-logo').count() == 1 and p.pg.locator('#kindly .mono-logo').count() == 1
+    p.close()
+
+@case
+def fonts_load_from_jsdelivr(b):
+    p = Page(b)
+    hrefs = p.pg.evaluate("[...document.querySelectorAll('link[rel=stylesheet]')].map(l => l.href)")
+    assert any('cdn.jsdelivr.net/npm/@fontsource/pinyon-script' in h for h in hrefs), hrefs
+    assert not any('fonts.googleapis.com' in h for h in hrefs), hrefs
     p.close()
 
 if __name__ == '__main__':
