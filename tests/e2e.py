@@ -530,6 +530,14 @@ def timeline_icons_take_art(b):
     r = p.pg.evaluate("[...document.querySelectorAll('#timeline figure .tl-art')].map(e => [e.dataset.art, getComputedStyle(e).mixBlendMode])")
     assert [x[0] for x in r] == ['tl-arrival', 'tl-rings', 'tl-dining', 'tl-photo', 'tl-car'], r
     assert all(x[1] == 'multiply' for x in r), r
+    p.pg.wait_for_timeout(400)
+    assert p.pg.evaluate("[...document.querySelectorAll('#timeline .tl-art')].every(e => e.classList.contains('has-art'))"), 'all five drawings in use'
+    tops = p.pg.evaluate("[...document.querySelectorAll('#timeline figure b')].map(e => Math.round(e.getBoundingClientRect().top))")
+    assert tops[0] == tops[1] == tops[2] and tops[3] == tops[4], tops
+    lines = p.pg.evaluate("[...document.querySelectorAll('#timeline figcaption')].map(e => Math.round(e.getBoundingClientRect().height / parseFloat(getComputedStyle(e).lineHeight)))")
+    assert all(n == 1 for n in lines), lines
+    p.pg.evaluate("document.getElementById('timeline').scrollIntoView()"); p.pg.wait_for_timeout(1300)
+    p.pg.locator('#timeline').screenshot(path=OUT + '/9-timeline.png')
     p.close()
 
 if __name__ == '__main__':
