@@ -286,17 +286,22 @@ def caption_inside_envelope_without_aspect_ratio(b):
     p.close()
 
 @case
-def cover_names_pairing_a(b):
-    p = Page(b)
-    r = p.pg.evaluate('''(() => { const [l1, l2] = document.querySelectorAll('.names-big > span');
-      const amp = l2.querySelector('.amp'), f = e => getComputedStyle(e).fontFamily;
-      return { t1: l1.textContent.trim(), t2: l2.textContent.trim(), f1: f(l1), f2: f(l2), famp: amp && f(amp) }; })()''')
-    assert r['t1'] == 'Husnina' and r['t2'] == '& Ruzzidan', r
-    assert r['f1'].startswith('"Pinyon Script"') and r['famp'].startswith('"Pinyon Script"'), r
-    assert r['f2'].startswith('"Bodoni Moda"'), r
-    hrefs = p.pg.evaluate("[...document.querySelectorAll('link[rel=stylesheet]')].map(l => l.href)")
-    assert any('@fontsource/pinyon-script' in h for h in hrefs) and any('@fontsource/bodoni-moda' in h for h in hrefs), hrefs
-    p.close()
+def cover_names_pinyon_all_widths(b):
+    for w, h, want in [(320, 568, 48), (360, 740, 54), (375, 667, 56.25), (390, 844, 58.5), (412, 915, 61.8), (430, 932, 64), (480, 820, 64)]:
+        ctx = b.new_context(viewport={'width': w, 'height': h})
+        pg = ctx.new_page(); pg.route('**/*', lambda r: r.abort() if ('fonts.g' in r.request.url or 'jsdelivr' in r.request.url) else r.continue_())
+        pg.goto(URL); pg.wait_for_timeout(250)
+        r = pg.evaluate('''(() => { const ls = [...document.querySelectorAll('.names-big > span')], f = e => getComputedStyle(e);
+          const m = document.getElementById('menu');
+          return { t: ls.map(e => e.textContent.trim()), fam: ls.map(e => f(e).fontFamily), size: ls.map(e => parseFloat(f(e).fontSize)),
+            right: Math.max(...ls.map(e => e.getBoundingClientRect().right)), menuFits: m.scrollWidth <= m.clientWidth,
+            menuText: m.querySelector('a').textContent, vw: innerWidth }; })()''')
+        assert r['t'] == ['Husnina', '& Ruzzidan'], (w, r)
+        assert all(f.startswith('"Pinyon Script"') for f in r['fam']), (w, r)
+        assert all(abs(x - want) < 0.6 for x in r['size']), (w, r)
+        assert r['right'] <= r['vw'], (w, r)
+        assert r['menuFits'] and r['menuText'] == 'Husnina & Ruzzidan', (w, r)
+        ctx.close()
 
 if __name__ == '__main__':
     failed = 0
