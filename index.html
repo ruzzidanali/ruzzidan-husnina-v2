@@ -275,13 +275,13 @@ a{color:inherit}
 #w-stage>.note{grid-area:1/1}
 .wish.note{--tilt:1;border:44px solid transparent;border-image:url(assets/lace-note.webp) 118 fill round;background:#efe9de;background-clip:padding-box;
   padding:0 6px;text-align:center;cursor:pointer;filter:drop-shadow(0 14px 22px rgba(0,0,0,.45));
-  animation:flyIn .9s cubic-bezier(.2,.8,.2,1) both,float 3s ease-in-out .9s infinite alternate}
-.wish.note.leave{animation:flyOut .85s ease-in forwards;pointer-events:none}
+  animation:flyIn 2s cubic-bezier(.25,.1,.25,1) .5s both,float 6s ease-in-out 2.5s infinite alternate}
+.wish.note.leave{animation:flyOut 1.8s cubic-bezier(.45,0,.55,1) forwards;pointer-events:none}
 #w-stage.paused .note{animation-play-state:running,paused}   /* arrive/leave always finish; only the float stops */
 #w-stage.lace .wish.note{background:transparent}   /* backing only while the lace picture is missing */
-@keyframes flyIn{from{opacity:0;transform:translate(calc(-34px * var(--tilt)),80px) rotate(calc(-9deg * var(--tilt)))}to{opacity:1;transform:translateY(0) rotate(calc(-1.2deg * var(--tilt)))}}
-@keyframes float{from{transform:translateY(0) rotate(calc(-1.2deg * var(--tilt)))}to{transform:translateY(-6px) rotate(calc(1.2deg * var(--tilt)))}}
-@keyframes flyOut{from{opacity:1}to{opacity:0;transform:translate(calc(70px * var(--tilt)),-110px) rotate(calc(11deg * var(--tilt)))}}
+@keyframes flyIn{from{opacity:0;transform:translate(calc(-22px * var(--tilt)),48px) rotate(calc(-6deg * var(--tilt)))}to{opacity:1;transform:translateY(0) rotate(calc(-.8deg * var(--tilt)))}}
+@keyframes float{from{transform:translateY(0) rotate(calc(-.8deg * var(--tilt)))}to{transform:translateY(-4px) rotate(calc(.8deg * var(--tilt)))}}
+@keyframes flyOut{from{opacity:1}to{opacity:0;transform:translate(calc(44px * var(--tilt)),-72px) rotate(calc(7deg * var(--tilt)))}}
 @keyframes fadeIn{from{opacity:0}to{opacity:1}}
 @keyframes fadeOut{to{opacity:0}}
 .wish-msg{font-style:italic;font-size:14.5px;line-height:1.65;color:var(--ink);white-space:pre-line;overflow-wrap:anywhere}
@@ -297,7 +297,7 @@ a{color:inherit}
 #w-retry,#w-leave{display:block;margin:14px auto 0;padding:9px 22px;border-radius:999px;font:600 12px var(--caps);letter-spacing:.12em;text-transform:uppercase}
 #w-retry{border:1.2px solid #efe9dd;color:#efe9dd}
 #w-leave{background:#efe9dd;color:var(--ink);margin-top:22px}
-@media (prefers-reduced-motion:reduce){.wish.note{animation:fadeIn .5s both!important}.wish.note.leave{animation:fadeOut .5s forwards!important}}
+@media (prefers-reduced-motion:reduce){.wish.note{animation:fadeIn 1.4s ease .4s both!important}.wish.note.leave{animation:fadeOut 1.2s ease forwards!important}}
 #read-wishes{display:inline-block;margin-top:14px;font:600 12px/1 var(--caps);letter-spacing:.1em;text-decoration:underline;text-transform:uppercase}
 @media (max-width:400px){#menu{gap:13px;padding:0 12px;font-size:13px}}
 
@@ -783,7 +783,7 @@ $('#back-home').addEventListener('click', e => { e.preventDefault(); showView('i
 
 // Wishes & Du'a (read only): one lace note at a time, a new one every 6 s
 var wishes = [], wIndex = 0, wTotal = null, wLast = null, wToken = 0, wTimer = null, wPaused = false, wTilt = 1, wMore = null, wGen = 0;
-const NOTE_MS = 6000, LEAVE_MS = 900, LONG_WISH = 180;
+const NOTE_MS = 6000, LEAVE_MS = 1900, LONG_WISH = 180;
 // long wishes stay longer: about 45 ms a character, never less than 6 s
 const noteMs = w => Math.max(NOTE_MS, 2500 + String((w && w.message) || '').length * 45);
 function wishCard(w) {

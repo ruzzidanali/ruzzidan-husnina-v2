@@ -721,7 +721,7 @@ def notes_stop_off_page(b):
 def notes_rapid_next(b):
     p = wishes_page(b, wishes=make_wishes(48), clock=True)
     for _ in range(5): p.pg.click('#w-next')
-    tick(p, 1500)
+    tick(p, 2100)
     assert p.pg.locator('#w-stage .note').count() == 1, p.pg.locator('#w-stage .note').count()
     assert p.pg.text_content('#w-pos') == '6 / 48' and cur(p) == 'Wish number 5'
     p.close()
@@ -741,7 +741,7 @@ def notes_long_wish_fits(b):
     for w, h in [(320, 568), (375, 667)]:
         p = Page(b, wishes=[{'name': 'Mak Cik', 'message': long, 'created_at': '2026-12-05T02:00:00Z'}, {'name': 'B', 'message': 'short', 'created_at': '2026-12-04T02:00:00Z'}],
                  width=w, height=h, clock=True)
-        p.pg.click('#menu a[data-view="wishes"]'); p.pg.wait_for_timeout(1300)
+        p.pg.click('#menu a[data-view="wishes"]'); p.pg.wait_for_timeout(2800)
         p.pg.evaluate(f"document.querySelector('{CUR}').scrollIntoView({{block: 'center'}})"); p.pg.wait_for_timeout(200)
         r = p.pg.evaluate(f'''(() => {{ const n = document.querySelector('{CUR}'), m = n.querySelector('.wish-msg'), r = n.getBoundingClientRect();
           return {{ top: r.top, bottom: r.bottom, left: r.left, right: r.right, vh: innerHeight, text: m.textContent.length }}; }})()''')
@@ -797,9 +797,10 @@ def wishes_render_as_text(b):
 def wishes_keep_line_breaks_and_wrap(b):
     p = wishes_page(b, wishes=[{'name': 'Ana', 'message': 'Line one\nLine two', 'created_at': '2026-12-05T02:00:00Z'},
                                {'name': 'Long', 'message': 'x' * 120, 'created_at': '2026-12-05T01:00:00Z'}], width=320, clock=True)
+    p.pg.wait_for_timeout(2700)      # let the first note settle before measuring
     lines = p.pg.evaluate(f"(() => {{ const e = document.querySelector('{CUR} .wish-msg'); return Math.round(e.getBoundingClientRect().height / parseFloat(getComputedStyle(e).lineHeight)); }})()")
     assert lines == 2, lines
-    p.pg.click('#w-next'); tick(p, 1000); p.pg.wait_for_timeout(1100)     # let the fly-in finish
+    p.pg.click('#w-next'); tick(p, 2000); p.pg.wait_for_timeout(2700)     # let the fly-in finish
     fit = p.pg.evaluate(f"(() => {{ const n = document.querySelector('{CUR}'), m = n.querySelector('.wish-msg'); return [m.scrollWidth <= m.clientWidth, Math.round(n.getBoundingClientRect().right)]; }})()")
     assert fit[0] and fit[1] <= 320, fit
     p.close()
@@ -814,9 +815,9 @@ def note_has_no_backing_box_once_lace_loads(b):
 @case
 def notes_step_while_paused_is_visible(b):
     p = wishes_page(b, wishes=make_wishes(10), clock=True)
-    p.pg.wait_for_timeout(1000)
+    p.pg.wait_for_timeout(2700)
     p.pg.locator(CUR).click(force=True); tick(p, 100)
-    p.pg.click('#w-next'); tick(p, 1000); p.pg.wait_for_timeout(1100)
+    p.pg.click('#w-next'); tick(p, 2000); p.pg.wait_for_timeout(2700)
     op = p.pg.evaluate(f"getComputedStyle(document.querySelector('{CUR}')).opacity")
     assert op == '1' and cur(p) == 'Wish number 1', (op, cur(p))
     p.close()
@@ -824,7 +825,7 @@ def notes_step_while_paused_is_visible(b):
 @case
 def notes_tap_during_fly_in_still_arrives(b):
     p = wishes_page(b, wishes=make_wishes(10), clock=True)
-    p.pg.locator(CUR).click(force=True); p.pg.wait_for_timeout(1200)     # tapped mid-arrival
+    p.pg.wait_for_timeout(900); p.pg.locator(CUR).click(force=True); p.pg.wait_for_timeout(2200)     # tapped mid-arrival
     op = p.pg.evaluate(f"getComputedStyle(document.querySelector('{CUR}')).opacity")
     assert op == '1', op
     p.close()
@@ -847,8 +848,8 @@ def notes_batch_boundary_slow_fetch(b):
 def notes_arrows_stay_put(b):
     long = 'Doa ' * 120
     p = wishes_page(b, wishes=[{'name': 'L', 'message': long, 'created_at': '2026-12-05T02:00:00Z'}, {'name': 'S', 'message': 'hi', 'created_at': '2026-12-04T02:00:00Z'}], width=320, clock=True)
-    p.pg.wait_for_timeout(1100); y1 = p.pg.evaluate("document.getElementById('w-next').getBoundingClientRect().top + scrollY")
-    p.pg.click('#w-next'); tick(p, 1000); p.pg.wait_for_timeout(1100)
+    p.pg.wait_for_timeout(2700); y1 = p.pg.evaluate("document.getElementById('w-next').getBoundingClientRect().top + scrollY")
+    p.pg.click('#w-next'); tick(p, 2000); p.pg.wait_for_timeout(2700)
     y2 = p.pg.evaluate("document.getElementById('w-next').getBoundingClientRect().top + scrollY")
     assert abs(y1 - y2) < 2, (y1, y2)
     p.close()
@@ -876,6 +877,19 @@ def rsvp_then_read_wishes(b):
     assert p.active() == ['wishes'] and p.wish_gets > before, (p.active(), p.wish_gets)
     assert cur(p) == 'Selamat pengantin baru!'
     assert p.pg.text_content('#w-count') == '6 wishes'
+    p.close()
+
+@case
+def notes_calm_transitions(b):
+    p = wishes_page(b, wishes=make_wishes(5), clock=True)
+    sec = lambda v: float(v.split(',')[0].strip().rstrip('s'))
+    r = p.pg.evaluate(f"(() => {{ const c = getComputedStyle(document.querySelector('{CUR}')); return [c.animationName, c.animationDuration, c.animationDelay, c.animationTimingFunction]; }})()")
+    assert r[0].startswith('flyIn') and sec(r[1]) >= 1.8 and 'linear' not in r[3], r
+    p.pg.click('#w-next'); tick(p, 50)
+    lv = p.pg.evaluate("(() => { const c = getComputedStyle(document.querySelector('#w-stage .note.leave')); return [c.animationName, c.animationDuration]; })()")
+    assert lv[0] == 'flyOut' and sec(lv[1]) >= 1.6, lv
+    nx = p.pg.evaluate(f"getComputedStyle(document.querySelector('{CUR}')).animationDelay")
+    assert sec(nx) >= 0.3, ('the next note waits a moment for the old one to start leaving', nx)
     p.close()
 
 if __name__ == '__main__':
