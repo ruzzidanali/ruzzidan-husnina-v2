@@ -58,6 +58,8 @@ def views(b):
 @case
 def player_hidden_without_song(b):
     p = Page(b)
+    p.pg.route('**/assets/song.mp3', lambda r: r.fulfill(status=404, body=''))
+    p.pg.goto(URL); p.pg.wait_for_timeout(300)
     p.pg.click('#envelope'); p.pg.wait_for_timeout(1500)
     assert not p.visible('#player'), 'player should hide when song.mp3 is missing'
     p.close()
@@ -354,6 +356,45 @@ def song_player_controls(b):
     assert abs(p.pg.evaluate("document.getElementById('song').currentTime") - 15) < 1.5, 'tap on bar seeks'
     p.shot('5-opening-player')
     p.close()
+
+@case
+def mini_player_follows_guest(b):
+    p = with_song(b)
+    assert not p.visible('#mini'), 'mini hidden while the main player is on screen'
+    p.pg.evaluate("document.getElementById('countdown').scrollIntoView()"); p.pg.wait_for_timeout(400)
+    assert p.visible('#mini'), 'mini shows once the main player is scrolled away'
+    assert 'playing' in (p.pg.get_attribute('#mini', 'class') or '')
+    p.pg.click('#mini'); p.pg.wait_for_timeout(150)
+    assert p.pg.evaluate("document.getElementById('song').paused")
+    assert 'playing' not in (p.pg.get_attribute('#mini', 'class') or '') and p.pg.get_attribute('#mini', 'aria-label') == 'Play our song'
+    p.pg.click('#mini'); p.pg.wait_for_timeout(250)
+    assert not p.pg.evaluate("document.getElementById('song').paused")
+    p.shot('6-mini-player')
+    p.pg.click('#menu a[data-view="rsvp"]'); p.pg.wait_for_timeout(300)
+    assert p.visible('#mini'), 'mini stays on the RSVP page'
+    p.pg.click('#menu a[data-view="cover"]'); p.pg.wait_for_timeout(300)
+    assert not p.visible('#mini'), 'no mini on the cover'
+    p.close()
+
+@case
+def no_mini_without_song(b):
+    p = Page(b)
+    p.pg.route('**/assets/song.mp3', lambda r: r.fulfill(status=404, body=''))
+    p.pg.goto(URL); p.pg.wait_for_timeout(300); p.pg.click('#envelope'); p.pg.wait_for_timeout(1400)
+    p.pg.evaluate("document.getElementById('countdown').scrollIntoView()"); p.pg.wait_for_timeout(400)
+    assert not p.visible('#mini') and not p.visible('#player')
+    p.close()
+
+@case
+def player_shows_with_real_song_file(b):
+    # no route: the real assets/song.mp3 loads straight from disk, as fast as it ever will
+    ctx = b.new_context(viewport={'width': 390, 'height': 844}); pg = ctx.new_page(); errs = []
+    pg.on('pageerror', lambda e: errs.append(str(e)))
+    pg.goto(URL); pg.wait_for_timeout(1500)
+    pg.click('#envelope'); pg.wait_for_timeout(1400)
+    assert pg.is_visible('#player'), 'player must show even when the song loads before the page script runs'
+    assert not errs, errs
+    ctx.close()
 
 if __name__ == '__main__':
     failed = 0
