@@ -303,6 +303,58 @@ def cover_names_pinyon_all_widths(b):
         assert r['menuFits'] and r['menuText'] == 'Husnina & Ruzzidan', (w, r)
         ctx.close()
 
+# ---------- Opening screen: napkin + song ----------
+def silent_wav(seconds=30, rate=8000):
+    import io, wave
+    buf = io.BytesIO(); w = wave.open(buf, 'wb'); w.setnchannels(1); w.setsampwidth(1); w.setframerate(rate)
+    w.writeframes(bytes([128]) * rate * seconds); w.close(); return buf.getvalue()
+
+@case
+def napkin_names_slanted(b):
+    p = opened(b)
+    r = p.pg.evaluate('''(() => { const n = document.querySelector('#opening .lace-card .napkin-names');
+      if (!n) return null; const ls = [...n.children].map(e => e.textContent.trim());
+      const m = new DOMMatrix(getComputedStyle(n).transform); return { ls, deg: Math.atan2(m.b, m.a) * 180 / Math.PI, fam: getComputedStyle(n).fontFamily }; })()''')
+    assert r and r['ls'] == ['Nina', '& Idan'], r
+    assert -16 <= r['deg'] <= -8, r
+    assert r['fam'].startswith('"Pinyon Script"'), r
+    assert p.pg.inner_text('#opening .married') == 'Are getting married!'
+    p.close()
+
+def with_song(b):
+    p = Page(b)
+    data = silent_wav()
+    p.pg.route('**/assets/song.mp3', lambda r: r.fulfill(status=200, body=data, headers={'Content-Type': 'audio/wav', 'Accept-Ranges': 'bytes'}))
+    p.pg.goto(URL); p.pg.wait_for_timeout(300)
+    p.pg.click('#envelope'); p.pg.wait_for_timeout(1400)
+    return p
+
+@case
+def song_player_controls(b):
+    p = with_song(b)
+    assert p.visible('#player'), 'player shows when the song exists'
+    assert not p.pg.evaluate("document.getElementById('song').paused"), 'envelope tap starts the song'
+    p.pg.click('#play'); p.pg.wait_for_timeout(150)
+    p.pg.evaluate("document.getElementById('song').currentTime = 0"); p.pg.wait_for_timeout(150)
+    assert p.pg.inner_text('#t-cur') == '0:00' and p.pg.inner_text('#t-left') == '-0:30', (p.pg.inner_text('#t-cur'), p.pg.inner_text('#t-left'))
+    assert p.pg.evaluate("document.getElementById('song').paused")
+    assert p.pg.get_attribute('#play', 'aria-label') == 'Play'
+    p.pg.click('#play'); p.pg.wait_for_timeout(300)
+    assert not p.pg.evaluate("document.getElementById('song').paused"), 'play button starts the song'
+    assert p.pg.get_attribute('#play', 'aria-label') == 'Pause'
+    p.pg.click('#play'); p.pg.wait_for_timeout(100)
+    p.pg.evaluate("document.getElementById('song').currentTime = 5")
+    p.pg.click('#fwd'); p.pg.wait_for_timeout(150)
+    assert abs(p.pg.evaluate("document.getElementById('song').currentTime") - 15) < 0.5
+    assert p.pg.inner_text('#t-cur') == '0:15', p.pg.inner_text('#t-cur')
+    p.pg.click('#back'); p.pg.click('#back'); p.pg.wait_for_timeout(150)
+    assert p.pg.evaluate("document.getElementById('song').currentTime") < 0.5, 'rewind stops at the start'
+    box = p.pg.locator('#progress').bounding_box()
+    p.pg.mouse.click(box['x'] + box['width'] / 2, box['y'] + box['height'] / 2); p.pg.wait_for_timeout(150)
+    assert abs(p.pg.evaluate("document.getElementById('song').currentTime") - 15) < 1.5, 'tap on bar seeks'
+    p.shot('5-opening-player')
+    p.close()
+
 if __name__ == '__main__':
     failed = 0
     with sync_playwright() as pw:

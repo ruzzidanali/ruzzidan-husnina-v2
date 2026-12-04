@@ -76,17 +76,26 @@ a{color:inherit}
 /* opening card */
 #opening{min-height:62vh;display:flex;flex-direction:column;align-items:center;justify-content:flex-end;padding:72px 24px 26px}
 #home{position:absolute;top:14px;left:14px;width:30px;height:30px;border-radius:50%;background:#f1ece2;color:#222;display:grid;place-items:center}
-.lace-card{width:min(64vw,250px);aspect-ratio:1;display:grid;place-items:center;text-align:center;
-  background:radial-gradient(circle,rgba(240,234,222,.16) 1px,transparent 1.6px) 0 0/7px 7px,rgba(235,228,214,.14);border:1px solid rgba(240,234,222,.35);border-radius:22px;box-shadow:0 0 0 6px rgba(240,234,222,.06);background-size:7px 7px,cover;background-position:center}
-.lace-card.has-art{background-color:transparent;border:0;box-shadow:none}
-.lace-card .script{font-size:34px;color:#d9d0c0}
-.married{font-size:34px;margin:18px 0 22px;color:#efe9dd}
-#player{width:100%;max-width:260px;text-align:center}
-#player .caps{font-size:12px;font-weight:600}
-#progress{height:3px;background:rgba(255,255,255,.25);border-radius:2px;margin:10px 0 8px;overflow:hidden}
-#progress i{display:block;height:100%;width:0;background:#efe9dd}
+.lace-card{width:min(62vw,260px);aspect-ratio:1;display:grid;place-items:center;text-align:center;
+  background:radial-gradient(circle,rgba(240,234,222,.2) 1px,transparent 1.6px) 0 0/7px 7px,rgba(235,228,214,.16);border:1px solid rgba(240,234,222,.35);border-radius:22px;box-shadow:0 0 0 6px rgba(240,234,222,.06);background-size:7px 7px,cover;background-position:center}
+.lace-card.has-art{background-color:transparent;border:0;box-shadow:none;background-size:contain;background-repeat:no-repeat}
+#invite.active .lace-card{animation:napkinIn 1.6s ease .15s both}
+@keyframes napkinIn{from{opacity:0;transform:scale(.96)}to{opacity:1;transform:none}}
+.napkin-names{transform:rotate(-12deg);font-size:clamp(28px,8.6vw,36px);line-height:1;color:#d6cdbe;margin:-6% 0 0 -8%}
+.lace-card.has-art .napkin-names{color:rgba(105,97,88,.82)}
+.napkin-names span{display:block}
+.napkin-names span:first-child{padding-right:1.3em}
+.napkin-names span+span{padding-left:1.5em}
+.married{font-size:34px;margin:-34px 0 22px;color:#efe9dd;position:relative;text-shadow:0 2px 12px rgba(0,0,0,.45)}
+#player{width:100%;max-width:270px;text-align:center}
+#player .caps{font:600 12px/1 var(--serif);letter-spacing:.02em;text-transform:uppercase}
+.times{display:flex;align-items:center;gap:8px;margin:10px 0 8px;font-size:9px;color:#d9d2c5;font-variant-numeric:tabular-nums}
+.times span{min-width:24px}
+#progress{flex:1;height:14px;display:flex;align-items:center;cursor:pointer;position:relative}
+#progress::before{content:"";position:absolute;left:0;right:0;height:3px;background:rgba(255,255,255,.25);border-radius:2px}
+#progress i{position:relative;display:block;height:3px;width:0;background:#efe9dd;border-radius:2px}
 .ctrls{display:flex;justify-content:center;gap:22px}
-.ctrls button{width:28px;height:28px;display:grid;place-items:center}
+.ctrls button{width:30px;height:30px;display:grid;place-items:center}
 .ctrls svg{width:16px;height:16px;fill:#efe9dd}
 
 /* shared section look */
@@ -227,15 +236,15 @@ a{color:inherit}
     <svg class="stem" viewBox="0 0 200 520" style="left:-30px;top:-20px;width:62%" aria-hidden="true"><defs><linearGradient id="pet" x1="0" x2="1"><stop offset="0" stop-color="#cfc8b6"/><stop offset=".6" stop-color="#eee8da"/><stop offset="1" stop-color="#a9a28f"/></linearGradient></defs><path d="M96 170 C 92 280 104 400 90 520" stroke="#3f5134" stroke-width="9" fill="none"/><path d="M40 40 C 90 0 170 20 180 70 C 150 70 140 110 120 170 C 104 190 86 180 84 160 C 70 110 30 90 40 40Z" fill="url(#pet)"/><path d="M120 168 C 126 120 150 88 178 72" stroke="#8d8673" stroke-width="2" fill="none"/></svg>
 <svg class="stem" viewBox="0 0 120 600" style="right:-10px;top:40px;width:34%;opacity:.7" aria-hidden="true"><path d="M60 0 C 70 200 40 380 64 600" stroke="#33432c" stroke-width="10" fill="none"/><path d="M64 40 C 100 160 110 300 84 600" stroke="#2a3825" stroke-width="7" fill="none"/></svg>
     <button id="home" aria-label="Back to cover"><svg width="14" height="14" viewBox="0 0 16 16"><path d="M8 1 1 7h2v8h4v-5h2v5h4V7h2z" fill="currentColor"/></svg></button>
-    <div class="lace-card" data-art="lace-card"><p class="script">Ruzzidan<br>&amp; Husnina</p></div>
+    <div class="lace-card" data-art="lace-card"><p class="napkin-names script" aria-label="Nina and Idan"><span>Nina</span><span>&amp; Idan</span></p></div>
     <p class="married script">Are getting married!</p>
     <div id="player" hidden>
       <p class="caps">Click to play our song</p>
-      <div id="progress"><i></i></div>
+      <div class="times"><span id="t-cur">0:00</span><div id="progress" role="slider" aria-label="Song position" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0" tabindex="0"><i></i></div><span id="t-left">-0:00</span></div>
       <div class="ctrls">
-        <button id="prev" aria-label="Restart"><svg viewBox="0 0 16 16"><path d="M8 8l7-6v12zM1 8l7-6v12z"/></svg></button>
+        <button id="back" aria-label="Back 10 seconds"><svg viewBox="0 0 16 16"><path d="M8 8l7-6v12zM1 8l7-6v12z"/></svg></button>
         <button id="play" aria-label="Play"><svg viewBox="0 0 16 16"><path d="M3 1l11 7-11 7z"/></svg></button>
-        <button id="next" aria-label="Restart"><svg viewBox="0 0 16 16"><path d="M8 8 1 2v12zm7 0L8 2v12z"/></svg></button>
+        <button id="fwd" aria-label="Forward 10 seconds"><svg viewBox="0 0 16 16"><path d="M8 8 1 2v12zm7 0L8 2v12z"/></svg></button>
       </div>
     </div>
   </section>
@@ -487,9 +496,22 @@ function syncPlay() { playBtn.querySelector('svg').innerHTML = song.paused ? ICO
 song.addEventListener('loadedmetadata', () => { $('#player').hidden = false; });
 song.addEventListener('error', () => { $('#player').hidden = true; });
 song.addEventListener('play', syncPlay); song.addEventListener('pause', syncPlay);
-song.addEventListener('timeupdate', () => { $('#progress i').style.width = (song.duration ? song.currentTime / song.duration * 100 : 0) + '%'; });
+const mmss = t => { t = Math.max(0, Math.round(t || 0)); return Math.floor(t / 60) + ':' + String(t % 60).padStart(2, '0'); };
+function syncTime() {
+  const d = isFinite(song.duration) ? song.duration : 0, c = Math.min(song.currentTime || 0, d || 0), pct = d ? c / d * 100 : 0;
+  $('#progress i').style.width = pct + '%'; $('#progress').setAttribute('aria-valuenow', Math.round(pct));
+  $('#t-cur').textContent = mmss(c); $('#t-left').textContent = '-' + mmss(d - c);
+}
+['timeupdate', 'loadedmetadata', 'seeked', 'durationchange'].forEach(ev => song.addEventListener(ev, syncTime));
+const seekBy = s => { if (isFinite(song.duration)) { song.currentTime = Math.min(Math.max(0, song.currentTime + s), song.duration); syncTime(); } };
+$('#back').addEventListener('click', () => seekBy(-10));
+$('#fwd').addEventListener('click', () => seekBy(10));
+$('#progress').addEventListener('click', e => {
+  const r = e.currentTarget.getBoundingClientRect();
+  if (isFinite(song.duration)) { song.currentTime = Math.min(Math.max(0, (e.clientX - r.left) / r.width), 1) * song.duration; syncTime(); }
+});
+$('#progress').addEventListener('keydown', e => { if (e.key === 'ArrowRight') seekBy(5); if (e.key === 'ArrowLeft') seekBy(-5); });
 playBtn.addEventListener('click', () => { song.paused ? song.play().catch(() => {}) : song.pause(); });
-['#prev', '#next'].forEach(s => $(s).addEventListener('click', () => { song.currentTime = 0; }));
 
 // envelope
 $('#envelope').addEventListener('click', () => {

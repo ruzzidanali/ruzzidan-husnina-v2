@@ -13,7 +13,7 @@ In ChatGPT, add "on a transparent background, PNG" to the prompt, or remove the 
 |---|---|---|
 | `lily-bg.jpg` | 1080 x 1920 | dark backdrop on the cover, opening card, Kindly RSVP and du'a sections |
 | `envelope.png` | 1200 x 800, transparent | the envelope on the cover |
-| `lace-card.png` | 1000 x 1000, transparent | the translucent lace card on the opening screen |
+| `lace-card.png` | 1200 x 1200, transparent | the lace napkin on the opening screen (the page writes "Nina & Idan" on it) |
 | `frame-silver.png` | 1200 x 920, transparent centre | oval frame around the story photo |
 | `frame-lace.png` | 1000 x 1000, transparent centre | square lace frame around the du'a photo |
 | `heart-card.png` | 1000 x 900, transparent | the red heart behind "Kindly Rsvp" |
@@ -30,8 +30,10 @@ In ChatGPT, add "on a transparent background, PNG" to the prompt, or remove the 
 
 The page puts your RH logo and "Click envelope to open" on the envelope itself, so the image must stay plain.
 
-**lace-card**
-> A square translucent cream lace doily card with scalloped edges and fine floral lace pattern, slightly see-through, seen straight on, on a transparent background, no text.
+**lace-card** (the napkin)
+> Photorealistic top-down photo of a single square vintage lace handkerchief lying perfectly flat, seen straight on and centred. Ivory-white Chantilly lace border about one fifth of the width, with a floral pattern of roses and leaves, and a deeply scalloped, wavy outer edge with rounded lobes at each corner. The centre is plain, sheer ivory tulle, see-through and empty. Delicate and airy, soft even light, no shadow. No text, no monogram, no embroidery in the centre. On a transparent background, PNG, square 1:1.
+
+The page writes "Nina & Idan" on the napkin and lets the lily show through its sheer centre, so ask for an empty centre and a transparent background.
 
 **frame-silver**
 > An ornate antique silver baroque oval mirror frame with scrolls and leaves, polished metal with soft reflections, seen straight on, the inside of the oval completely empty and transparent, on a transparent background, horizontal.
