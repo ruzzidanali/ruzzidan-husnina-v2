@@ -72,6 +72,83 @@ a{color:inherit}
 .ctrls button{width:28px;height:28px;display:grid;place-items:center}
 .ctrls svg{width:16px;height:16px;fill:#efe9dd}
 
+/* shared section look */
+.sec{padding:56px 26px;text-align:center}
+.paper{background:var(--paper)}
+.h-script{font-size:52px;color:var(--ink);margin-bottom:22px}
+.lede{font-style:italic;font-size:14px;line-height:1.75;color:var(--soft);max-width:330px;margin:0 auto 14px}
+.signed{font-style:italic;font-size:14px;color:var(--soft);margin-top:18px}
+.signed+.script{font-size:42px;margin-top:4px}
+.pill{display:inline-block;min-width:118px;padding:6px 18px;border:1.4px solid var(--ink);border-radius:999px;font-size:14px;text-decoration:underline;text-underline-offset:3px}
+.reveal{opacity:0;transform:translateY(16px);transition:opacity .9s ease,transform .9s ease}
+.reveal.in{opacity:1;transform:none}
+
+/* frames: stand-ins until assets/frame-*.png exist */
+.frame{position:relative;margin:0 auto;background-size:contain;background-repeat:no-repeat;background-position:center}
+.frame .ph{position:absolute;background:#e7e1d6 center/cover no-repeat}
+.frame .ph.has-art{background-color:transparent}
+.frame-silver{width:min(74vw,300px);aspect-ratio:1.3}
+.frame-silver::before{content:"";position:absolute;inset:0;border-radius:50%;
+  background:conic-gradient(from 30deg,#f4f4f2,#8f8f8c,#e9e9e6,#6f6f6b,#f1f1ee,#9d9d99,#f4f4f2);box-shadow:0 10px 24px rgba(0,0,0,.25),inset 0 0 0 3px #d9d9d5}
+.frame-silver .ph{inset:9%;border-radius:50%;box-shadow:inset 0 2px 8px rgba(0,0,0,.35)}
+.frame-silver.has-art::before{display:none}
+.frame-lace{width:min(66vw,260px);aspect-ratio:1}
+.frame-lace::before{content:"";position:absolute;inset:0;border-radius:26px;background:#efe7d8;
+  -webkit-mask:radial-gradient(circle at 10px 10px,#000 6px,transparent 6.5px) -10px -10px/20px 20px,linear-gradient(#000,#000) 12px 12px/calc(100% - 24px) calc(100% - 24px) no-repeat;
+          mask:radial-gradient(circle at 10px 10px,#000 6px,transparent 6.5px) -10px -10px/20px 20px,linear-gradient(#000,#000) 12px 12px/calc(100% - 24px) calc(100% - 24px) no-repeat}
+.frame-lace .ph{inset:17%;border-radius:2px}
+.frame-lace.has-art::before{display:none}
+
+/* countdown */
+#countdown{background:linear-gradient(180deg,#46553a,#2f3c28 60%,#3c4a32);color:#f4efe5;padding:34px 20px 30px;background-size:cover;background-position:center;position:relative}
+#countdown::before{content:"";position:absolute;inset:0;background:rgba(20,26,15,.28)}
+#countdown>*{position:relative}
+#countdown .script{font-size:40px}
+.cd{display:flex;justify-content:center;gap:6px;font:500 30px/1 var(--serif);letter-spacing:.04em;margin-top:6px}
+.cd div{display:flex;flex-direction:column;align-items:center;min-width:52px}
+.cd small{font:500 8px/1 var(--caps);letter-spacing:.14em;text-transform:uppercase;margin-top:8px;opacity:.85}
+.cd .colon{min-width:0}
+#cd-done{font-size:34px;margin-top:8px}
+
+/* location */
+.label{font:500 16px/1.2 var(--caps);letter-spacing:.06em;text-transform:uppercase;margin-top:14px}
+.addr{font-size:14px;margin:4px auto 0;max-width:290px}
+.pills{display:flex;justify-content:center;gap:12px;margin-top:22px}
+
+/* kindly rsvp */
+#kindly{padding:44px 20px 50px}
+.heart{position:relative;display:block;width:min(76vw,300px);aspect-ratio:1;margin:0 auto;background-size:contain;background-repeat:no-repeat;background-position:center}
+.heart .hshape{position:absolute;inset:4% 2% 22% 12%}
+.heart .hshape svg{width:100%;height:100%}
+.heart .htext{position:absolute;right:10%;top:22%;color:#f3e7e2;text-align:center;font-size:40px;line-height:.95;transform:rotate(-8deg)}
+.heart .htext small{display:block;font:500 11px/1 var(--caps);letter-spacing:.1em;text-decoration:underline;margin-top:8px}
+.heart .pcard{position:absolute;left:12%;top:24%;width:30%;aspect-ratio:.72;background:#f6f2ea;padding:5px;transform:rotate(-8deg);box-shadow:0 8px 18px rgba(0,0,0,.4)}
+.heart .pcard .ph{position:relative;inset:auto;width:100%;height:100%}
+.heart .env2{position:absolute;left:18%;right:14%;bottom:2%;height:38%;background:linear-gradient(160deg,#eeeae2,#d8d2c6);clip-path:polygon(0 0,50% 34%,100% 0,100% 100%,0 100%);display:grid;place-items:center;font-size:30px;color:#3b3631;padding-top:12%}
+.heart.has-art>*{display:none}
+
+/* timeline */
+.tl{display:grid;grid-template-columns:repeat(6,1fr);gap:24px 6px;margin-top:6px}
+.tl figure{grid-column:span 2}
+.tl figure:nth-child(4){grid-column:2/span 2}
+.tl figure:nth-child(5){grid-column:4/span 2}
+.tl svg{width:64px;height:64px;stroke:var(--ink);fill:none;stroke-width:1.6;stroke-linecap:round;stroke-linejoin:round}
+.tl b{display:block;font:500 12px/1.3 var(--serif);margin-top:8px}
+.tl figcaption{font-style:italic;font-size:12px;line-height:1.3}
+
+/* du'a */
+#dua{padding:44px 26px 40px}
+#dua p{font-style:italic;font-size:14px;line-height:1.7;max-width:320px;margin:22px auto 0;color:#eee8dc}
+
+/* contact */
+.monogram{font-size:84px;letter-spacing:-.14em;margin-bottom:12px}
+.people{display:flex;justify-content:center;gap:22px;margin-top:22px}
+.contact .script{font-size:30px}
+.contact .role{font-size:12px;font-style:italic;margin:2px 0 8px}
+.wa{display:inline-grid;place-items:center;width:84px;height:26px;border:1.4px solid var(--ink);border-radius:999px}
+.wa svg{width:15px;height:15px}
+#to-top{display:inline-block;margin-top:30px;font:600 12px/1 var(--caps);letter-spacing:.1em;text-decoration:underline;text-transform:uppercase}
+
 @media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
 </style>
 </head>
@@ -113,7 +190,60 @@ a{color:inherit}
       </div>
     </div>
   </section>
-  <!-- SECTIONS -->
+  <section id="story" class="sec paper">
+    <div class="frame frame-silver reveal" data-art="frame-silver"><div class="ph" data-art="photo-story"></div></div>
+    <p class="lede reveal" id="story-text" style="margin-top:30px"></p>
+    <p class="lede reveal" id="story-text2"></p>
+    <p class="signed reveal">With Love,</p>
+    <p class="script reveal">Ruzzidan &amp; Husnina</p>
+  </section>
+
+  <section id="countdown" data-art="grass">
+    <p class="script">The countdown is on!</p>
+    <div class="cd" id="cd-nums">
+      <div><span id="cd-d">000</span><small>Days</small></div><div class="colon">:</div>
+      <div><span id="cd-h">00</span><small>Hours</small></div><div class="colon">:</div>
+      <div><span id="cd-m">00</span><small>Minutes</small></div><div class="colon">:</div>
+      <div><span id="cd-s">00</span><small>Seconds</small></div>
+    </div>
+    <p id="cd-done" class="script" hidden>Alhamdulillah, we are married!</p>
+  </section>
+
+  <section id="location" class="sec paper">
+    <h2 class="h-script script reveal">Reception<br><span style="padding-left:1em">Location</span></h2>
+    <div class="reveal">
+      <p class="label">Date</p><p class="addr">Saturday, 3 July 2027</p>
+      <p class="label">Time</p><p class="addr">11.00 AM &ndash; 4.00 PM</p>
+      <p class="label">Venue</p><p class="addr" id="venue"></p>
+    </div>
+    <div class="pills reveal"><a class="pill" id="gmaps" target="_blank" rel="noopener">Google Map</a><a class="pill" id="waze" target="_blank" rel="noopener">Waze</a></div>
+  </section>
+
+  <section id="kindly" class="lily" data-art="lily-bg">
+    <button class="heart reveal" data-art="heart-card" aria-label="Open the RSVP form">
+      <span class="hshape"><svg viewBox="0 0 100 90"><path d="M50 88C20 64 2 46 2 26 2 12 13 2 27 2c10 0 18 6 23 14C55 8 63 2 73 2c14 0 25 10 25 24 0 20-18 38-48 62z" fill="#8c3b38"/></svg></span>
+      <span class="pcard"><span class="ph" data-art="photo-rsvp"></span></span>
+      <span class="htext script">Kindly<br>Rsvp<small>Click here</small></span>
+      <span class="env2 script">RH</span>
+    </button>
+  </section>
+
+  <section id="timeline" class="sec paper">
+    <h2 class="h-script script reveal">Our Timeline</h2>
+    <div class="tl reveal"><figure><span><svg viewBox="0 0 64 64" aria-hidden="true"><path d="M14 58 22 10h26l6 48"/><path d="M22 10h26l-4 38H18z"/><path d="M24 20h18M26 26h12"/><circle cx="28" cy="36" r="3"/><circle cx="36" cy="38" r="3"/><path d="M28 39v6M36 41v5"/></svg></span><b>11.00 AM</b><figcaption>Guests Arrival</figcaption></figure><figure><span><svg viewBox="0 0 64 64" aria-hidden="true"><circle cx="24" cy="44" r="9"/><circle cx="38" cy="46" r="9"/><path d="M32 30c-8-10-20-10-20-2s12 6 20 2c8 4 20 6 20-2s-12-8-20 2z"/><path d="M30 31l-6 12M34 31l6 10"/></svg></span><b>12.30 PM</b><figcaption>Arrival of Bride &amp; Groom</figcaption></figure><figure><span><svg viewBox="0 0 64 64" aria-hidden="true"><circle cx="32" cy="34" r="16"/><circle cx="32" cy="34" r="10"/><path d="M9 18v10a3 3 0 0 0 6 0V18M12 18v38M52 18c-4 2-5 8-5 14h5v24"/></svg></span><b>1.00 PM</b><figcaption>Ceremony &amp; Dining</figcaption></figure><figure><span><svg viewBox="0 0 64 64" aria-hidden="true"><rect x="20" y="6" width="24" height="52" rx="2" transform="rotate(-12 32 32)"/><path d="M23 18h18M22 32h18M21 46h18" transform="rotate(-12 32 32)"/><circle cx="14" cy="52" r="2"/></svg></span><b>1.40 PM</b><figcaption>Photography Session</figcaption></figure><figure><span><svg viewBox="0 0 64 64" aria-hidden="true"><path d="M6 40c2-8 8-12 16-12l6-8h16l8 10c4 0 6 4 6 10H6z"/><circle cx="18" cy="42" r="5"/><circle cx="48" cy="42" r="5"/><path d="M28 20l4 10M44 20l-6 10M56 34c4 6 2 14-4 18M52 52l6 6"/></svg></span><b>4.00 PM</b><figcaption>Farewells</figcaption></figure></div>
+  </section>
+
+  <section id="dua" class="lily" data-art="lily-bg">
+    <div class="frame frame-lace reveal" data-art="frame-lace"><div class="ph" data-art="photo-dua"></div></div>
+    <p class="reveal">May Allah SWT bless our marriage with Love, Mercy, Patience, and Barakah and make it a means to Jannah. Aamiin</p>
+  </section>
+
+  <section id="contact" class="sec paper">
+    <p class="monogram script reveal">RH</p>
+    <p class="lede reveal">If you have any questions,<br>please do not hesitate to contact us</p>
+    <div class="people reveal" id="people"></div>
+    <a href="#" id="to-top">Back to top</a>
+  </section>
 </main>
 
 <section id="rsvp" class="view">
@@ -128,7 +258,6 @@ const CONFIG = {
   weddingAt: '2027-07-03T11:00:00+08:00',
   // RSVP closes after the end of this day (Malaysia time). Format 'YYYY-MM-DD', or null for no deadline.
   rsvpDeadline: (typeof window !== 'undefined' && window.__RSVP_DEADLINE__ !== undefined) ? window.__RSVP_DEADLINE__ : null,
-  venueName: 'Majlis Perkahwinan',
   venueAddress: 'No. 201, Lorong TSR 48, Taman Sri Rembau Fasa 2, 71300 Rembau, Negeri Sembilan',
   // Phone: any Malaysian format, e.g. '012-345 6789'. Leave '' to hide the WhatsApp button.
   contacts: [
@@ -243,7 +372,11 @@ function useAsset(el, base) {
     img.src = src;
   })(0);
 }
-document.querySelectorAll('[data-art]').forEach(el => useAsset(el, el.dataset.art));
+// photos load only when they come near the screen; decorative art loads at once
+const lazyIO = 'IntersectionObserver' in window ? new IntersectionObserver(es => es.forEach(e => {
+  if (e.isIntersecting) { lazyIO.unobserve(e.target); useAsset(e.target, e.target.dataset.art); }
+}), { rootMargin: '600px 0px' }) : null;
+document.querySelectorAll('[data-art]').forEach(el => (lazyIO && el.dataset.art.startsWith('photo-')) ? lazyIO.observe(el) : useAsset(el, el.dataset.art));
 
 document.querySelectorAll('#menu a').forEach(a => a.addEventListener('click', e => { e.preventDefault(); showView(a.dataset.view); }));
 $('#home').addEventListener('click', () => showView('cover'));
@@ -266,6 +399,51 @@ $('#envelope').addEventListener('click', () => {
   $('#envelope').classList.add('open'); $('#cover').classList.add('leaving');
   setTimeout(() => { showView('invite'); $('#envelope').classList.remove('open'); $('#cover').classList.remove('leaving'); }, 1100);
 });
+// story, venue, map links
+$('#story-text').textContent = CONFIG.story;
+$('#story-text2').textContent = CONFIG.storyLine2;
+$('#venue').textContent = CONFIG.venueAddress;
+const links = mapLinks(CONFIG.venueAddress);
+$('#gmaps').href = links.google; $('#waze').href = links.waze;
+
+// contacts
+const WA_ICON = '<svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2zm0 18.2c-1.5 0-3-.4-4.2-1.2l-.3-.2-3 .8.8-2.9-.2-.3A8.2 8.2 0 1 1 12 20.2zm4.5-6.1c-.2-.1-1.5-.7-1.7-.8-.2-.1-.4-.1-.6.1l-.8 1c-.1.2-.3.2-.5.1a6.7 6.7 0 0 1-3.3-2.9c-.3-.4.2-.4.7-1.3.1-.2 0-.3 0-.4l-.8-1.8c-.2-.5-.4-.4-.6-.4h-.5a1 1 0 0 0-.7.3c-.2.3-.9.9-.9 2.2s1 2.5 1.1 2.7c.1.2 1.8 2.8 4.4 3.9 1.6.7 2.3.8 3.1.6.5-.1 1.5-.6 1.7-1.2.2-.6.2-1.1.1-1.2l-.5-.3z"/></svg>';
+function renderContacts() {
+  const box = $('#people'); box.replaceChildren();
+  for (const c of CONFIG.contacts) {
+    const d = document.createElement('div'); d.className = 'contact';
+    const n = document.createElement('p'); n.className = 'script'; n.textContent = c.name;
+    const r = document.createElement('p'); r.className = 'role'; r.textContent = c.label;
+    d.append(n, r);
+    const href = waLink(c.phone);
+    if (href) {
+      const a = document.createElement('a'); a.className = 'wa'; a.href = href; a.target = '_blank'; a.rel = 'noopener';
+      a.setAttribute('aria-label', 'WhatsApp ' + c.label); a.innerHTML = WA_ICON; d.append(a);
+    }
+    box.append(d);
+  }
+}
+renderContacts();
+
+// countdown
+const pad = (n, w) => String(n).padStart(w, '0');
+function tick() {
+  const c = countdownParts(new Date(), WEDDING_AT);
+  $('#cd-nums').hidden = c.passed; $('#cd-done').hidden = !c.passed;
+  $('#cd-d').textContent = pad(c.days, 3); $('#cd-h').textContent = pad(c.hours, 2);
+  $('#cd-m').textContent = pad(c.minutes, 2); $('#cd-s').textContent = pad(c.seconds, 2);
+}
+tick(); setInterval(tick, 1000);
+
+$('#kindly .heart').addEventListener('click', () => showView('rsvp'));
+$('#to-top').addEventListener('click', e => { e.preventDefault(); window.scrollTo({ top: 0, behavior: reduced ? 'auto' : 'smooth' }); });
+
+// reveal on scroll
+if (reduced || !('IntersectionObserver' in window)) document.querySelectorAll('.reveal').forEach(e => e.classList.add('in'));
+else {
+  const io = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting) { e.target.classList.add('in'); io.unobserve(e.target); } }), { threshold: 0.15 });
+  document.querySelectorAll('.reveal').forEach(e => io.observe(e));
+}
 </script>
 </body>
 </html>
