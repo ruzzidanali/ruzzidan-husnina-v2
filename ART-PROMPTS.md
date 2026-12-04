@@ -16,7 +16,9 @@ In ChatGPT, add "on a transparent background, PNG" to the prompt, or remove the 
 | `lace-card.png` | 1200 x 1200, transparent | the lace napkin on the opening screen (the page writes "Nina & Idan" on it) |
 | `frame-silver.png` | 1300 x 1000, transparent centre | oval frame around the story photo (your photo shows through the opening) |
 | `frame-lace.png` | 1000 x 1000, transparent centre | square lace frame around the du'a photo |
-| `heart-card.png` | 1000 x 900, transparent | the red heart behind "Kindly Rsvp" |
+| `heart-card.png` | 1000 x 900, transparent | the red heart in the Kindly RSVP section (the page writes "Kindly Rsvp / Click here" on it) |
+| `kindly-envelope.png` | 1200 x 1000, transparent | the open envelope in the Kindly RSVP section (Claude splits it into back and front so the heart and polaroid sit inside) |
+| `polaroid.png` | 800 x 1000, transparent window | the polaroid frame around your RSVP photo |
 | `grass.jpg` | 1440 x 640 | meadow band behind the countdown |
 | `og.jpg` | 1200 x 630 | the preview picture WhatsApp shows with the link (see README) |
 
@@ -42,7 +44,13 @@ The page writes "Nina & Idan" on the napkin and lets the lily show through its s
 > A square cream lace frame with scalloped floral lace border, like a vintage doily with a square opening, seen straight on, the centre completely empty and transparent, on a transparent background.
 
 **heart-card**
-> A deep burgundy-red paper heart card with a slightly textured matte surface, seen straight on, plain with no text, soft shadow, on a transparent background.
+> Photorealistic photo of a single heart-shaped card cut from thick deep burgundy-red cotton paper, the colour of dried roses (#8c3b38), with a soft matte texture and slightly rounded, clean edges. Seen perfectly straight on, flat, upright, symmetrical, plain with nothing printed on it. Soft even light, no shadow. No text, no lace, no decoration. Transparent background, PNG, 1000 x 900.
+
+**kindly-envelope**
+> Photorealistic product photo of an open ivory wedding envelope seen straight on from the front. The top flap is folded open and points straight up behind the envelope. The front pocket has a V-shaped opening dipping to the middle, and both edges of the V are trimmed with delicate ivory Chantilly lace with a scalloped floral edge; the open flap has the same lace along its edges. The envelope is empty, and the inside back panel is plain ivory. Soft matte paper texture, soft even light, no shadow. No monogram, no text, no seal. Transparent background, PNG, 1200 x 1000.
+
+**polaroid**
+> Photorealistic instant-film photo frame, the classic polaroid shape: warm off-white card border, thin on the top and sides and thick at the bottom, slightly matte with a faint paper texture. Seen straight on, upright, flat. The photo window is completely empty and transparent, with no picture inside. No text, no tape, no shadow. Transparent background, PNG, portrait 800 x 1000.
 
 **grass**
 > Photorealistic wide landscape photo of a wild meadow at dusk, seen from eye level close to the ground. Tall soft green grass fills the whole frame, dotted with small white wildflowers like Queen Anne's lace and baby's breath, some in sharp focus in the middle and the rest softly blurred in front and behind. Muted, slightly dark sage and olive greens, soft diffused light, calm and romantic, gentle film grain. No sky, no horizon, no people, no buildings, no text. Even tone across the image so white text can sit on top. Horizontal 9:4, 1440 x 640.

@@ -488,6 +488,26 @@ def countdown_uses_grass_art(b):
     assert 'grass' in p.pg.evaluate("getComputedStyle(document.getElementById('countdown')).backgroundImage")
     p.close()
 
+@case
+def kindly_layers_and_logo_fit(b):
+    p = Page(b); p.pg.goto(URL + '#invite'); p.pg.wait_for_timeout(300)
+    p.pg.evaluate("document.getElementById('kindly').scrollIntoView({block:'center'})"); p.pg.wait_for_timeout(1500)
+    r = p.pg.evaluate('''(() => { const q = s => document.querySelector('#kindly ' + s);
+      const order = ['.k-back', '.k-doily', '.hshape', '.pcard', '.env2'].map(s => q(s));
+      if (order.some(e => !e)) return null;
+      const z = order.map(e => +getComputedStyle(e).zIndex);
+      const env = q('.env2'), logo = q('.env2 .mono-logo');
+      // measure in the envelope's own (unrotated) box
+      const ew = env.offsetWidth, eh = env.offsetHeight, lx = logo.offsetLeft + logo.offsetWidth / 2, ly = logo.offsetTop + logo.offsetHeight / 2;
+      return { z, cx: lx / ew, cy: ly / eh, w: logo.offsetWidth / ew, photoIn: !!q('.pcard .ph[data-art="photo-rsvp"]'),
+        heartText: q('.hshape .htext') && q('.hshape .htext').innerText.replace(/\s+/g, ' ').trim() }; })()''')
+    assert r, 'missing layers'
+    assert r['z'] == sorted(r['z']) and len(set(r['z'])) == 5, r
+    assert abs(r['cx'] - 0.5) < 0.02 and 0.6 < r['cy'] < 0.8 and 0.2 <= r['w'] <= 0.28, r
+    assert r['photoIn'] and r['heartText'].lower().startswith('kindly rsvp'), r
+    p.pg.locator('#kindly').screenshot(path=OUT + '/8-kindly.png')
+    p.close()
+
 if __name__ == '__main__':
     failed = 0
     with sync_playwright() as pw:
