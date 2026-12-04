@@ -255,6 +255,14 @@ def fonts_load_from_jsdelivr(b):
     assert not any('fonts.googleapis.com' in h for h in hrefs), hrefs
     p.close()
 
+@case
+def cover_uses_real_art(b):
+    p = Page(b); p.pg.wait_for_timeout(500)
+    assert p.pg.evaluate("document.querySelector('#cover .lily').classList.contains('has-art')"), 'lily-bg not applied'
+    assert p.pg.evaluate("document.getElementById('envelope').classList.contains('has-art')"), 'envelope not applied'
+    assert not p.visible('#cover .stem') and not p.visible('.env-svg')
+    p.close()
+
 if __name__ == '__main__':
     failed = 0
     with sync_playwright() as pw:

@@ -58,6 +58,10 @@ a{color:inherit}
 #envelope.open .flap-g{transform:scaleY(-1)}
 .mono{position:absolute;left:50%;top:52%;transform:translate(-50%,-50%);width:27%;z-index:3;color:#47423c;pointer-events:none}
 #envelope.has-art .env-svg{display:none}
+#envelope.has-art{aspect-ratio:900/560;opacity:.9;transition:transform .7s ease,opacity .7s ease .3s}
+#envelope.has-art .mono{top:29%;width:17%;color:#4a443d}
+#envelope.has-art .hint{bottom:8%;color:#7a7268;text-shadow:none}
+#envelope.has-art.open{transform:translateY(-10px) scale(1.05);opacity:0}
 #envelope.has-art{background-size:contain;background-repeat:no-repeat;background-position:center}
 .hint{position:absolute;left:0;right:0;bottom:3%;z-index:3;font:500 14px/1 var(--caps);letter-spacing:.04em;text-transform:uppercase;color:#f1ece2;text-shadow:0 1px 6px rgba(0,0,0,.35)}
 #cover.leaving .lily{animation:fadeout .5s ease .55s forwards}
