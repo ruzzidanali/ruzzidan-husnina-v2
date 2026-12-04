@@ -438,6 +438,31 @@ def deep_links_start_whole_page(b):
         assert r[0] != '000' and r[1] > 50 and r[2] == 2, (h, r)
         ctx.close()
 
+@case
+def story_photo_in_silver_frame(b):
+    p = Page(b); p.pg.goto(URL + '#invite'); p.pg.wait_for_timeout(300)
+    p.pg.evaluate("document.getElementById('story').scrollIntoView()"); p.pg.wait_for_timeout(1500)
+    r = p.pg.evaluate('''(() => { const f = document.getElementById('story-frame'), ph = f.querySelector('.ph'), fr = f.getBoundingClientRect(), pr = ph.getBoundingClientRect();
+      return { frameArt: f.classList.contains('has-art'), photo: ph.classList.contains('has-art'), ratio: fr.width / fr.height,
+        l: (pr.left - fr.left) / fr.width, t: (pr.top - fr.top) / fr.height }; })()''')
+    assert r['frameArt'] and r['photo'], r
+    assert abs(r['ratio'] - 1448 / 1085) < 0.02, r
+    assert 0.11 < r['l'] < 0.13 and 0.185 < r['t'] < 0.205, r
+    p.shot('7-story')
+    p.close()
+
+@case
+def story_text_enters_from_left(b):
+    ctx = b.new_context(viewport={'width': 390, 'height': 844}); pg = ctx.new_page()
+    pg.goto(URL + '#invite'); pg.wait_for_timeout(400)
+    r = pg.evaluate('''[...document.querySelectorAll('#story .slide-left')].map(e => { const m = new DOMMatrix(getComputedStyle(e).transform); return [e.id || e.className, m.e, m.f, getComputedStyle(e).opacity]; })''')
+    assert len(r) >= 4, r
+    assert all(x[1] < -10 and abs(x[2]) < 0.5 for x in r), r
+    pg.evaluate("document.getElementById('story-text').scrollIntoView({block:'center'})"); pg.wait_for_timeout(1600)
+    m = pg.evaluate("(() => { const m = new DOMMatrix(getComputedStyle(document.getElementById('story-text')).transform); return [m.e, getComputedStyle(document.getElementById('story-text')).opacity]; })()")
+    assert abs(m[0]) < 0.5 and m[1] == '1', m
+    ctx.close()
+
 if __name__ == '__main__':
     failed = 0
     with sync_playwright() as pw:
