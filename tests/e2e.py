@@ -254,7 +254,7 @@ def monogram_uses_couple_logo(b):
 def fonts_load_from_jsdelivr(b):
     p = Page(b)
     hrefs = p.pg.evaluate("[...document.querySelectorAll('link[rel=stylesheet]')].map(l => l.href)")
-    assert any('cdn.jsdelivr.net/npm/@fontsource/pinyon-script' in h for h in hrefs), hrefs
+    assert any('cdn.jsdelivr.net/npm/@fontsource/great-vibes' in h for h in hrefs), hrefs
     assert not any('fonts.googleapis.com' in h for h in hrefs), hrefs
     p.close()
 
@@ -264,6 +264,34 @@ def cover_uses_real_art(b):
     assert p.pg.evaluate("document.querySelector('#cover .lily').classList.contains('has-art')"), 'lily-bg not applied'
     assert p.pg.evaluate("document.getElementById('envelope').classList.contains('has-art')"), 'envelope not applied'
     assert not p.visible('#cover .stem') and not p.visible('.env-svg')
+    p.close()
+
+def hint_inside(p):
+    return p.pg.evaluate('''(() => { const e = document.getElementById('envelope').getBoundingClientRect(),
+      h = document.querySelector('#envelope .hint').getBoundingClientRect();
+      return { ok: e.height > 100 && h.top >= e.top && h.bottom <= e.bottom, env: [e.top, e.bottom], hint: [h.top, h.bottom] }; })()''')
+
+@case
+def caption_inside_envelope(b):
+    p = Page(b); p.pg.wait_for_timeout(500)
+    r = hint_inside(p); assert r['ok'], r
+    p.close()
+
+@case
+def caption_inside_envelope_without_aspect_ratio(b):
+    # older phone browsers ignore aspect-ratio on buttons; the envelope must still size itself
+    p = Page(b, init_script="document.addEventListener('DOMContentLoaded',()=>{const s=document.createElement('style');s.textContent='#envelope,#envelope *{aspect-ratio:auto!important}';document.head.append(s)})")
+    p.pg.wait_for_timeout(500)
+    r = hint_inside(p); assert r['ok'], r
+    p.close()
+
+@case
+def couple_names_use_great_vibes(b):
+    p = Page(b)
+    fam = p.pg.evaluate("getComputedStyle(document.querySelector('.names-big')).fontFamily")
+    assert fam.startswith('"Great Vibes"'), fam
+    hrefs = p.pg.evaluate("[...document.querySelectorAll('link[rel=stylesheet]')].map(l => l.href)")
+    assert any('@fontsource/great-vibes' in h for h in hrefs), hrefs
     p.close()
 
 if __name__ == '__main__':
