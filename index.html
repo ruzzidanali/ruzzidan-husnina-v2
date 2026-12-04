@@ -125,7 +125,8 @@ a{color:inherit}
 .heart .pcard{position:absolute;left:12%;top:24%;width:30%;aspect-ratio:.72;background:#f6f2ea;padding:5px;transform:rotate(-8deg);box-shadow:0 8px 18px rgba(0,0,0,.4)}
 .heart .pcard .ph{position:relative;inset:auto;width:100%;height:100%}
 .heart .env2{position:absolute;left:18%;right:14%;bottom:2%;height:38%;background:linear-gradient(160deg,#eeeae2,#d8d2c6);clip-path:polygon(0 0,50% 34%,100% 0,100% 100%,0 100%);display:grid;place-items:center;font-size:30px;color:#3b3631;padding-top:12%}
-.heart.has-art>*{display:none}
+.heart .hshape{background:center/contain no-repeat}
+.heart .hshape.has-art svg{display:none}
 
 /* timeline */
 .tl{display:grid;grid-template-columns:repeat(6,1fr);gap:24px 6px;margin-top:6px}
@@ -242,8 +243,8 @@ a{color:inherit}
   </section>
 
   <section id="kindly" class="lily" data-art="lily-bg">
-    <button class="heart reveal" data-art="heart-card" aria-label="Open the RSVP form">
-      <span class="hshape"><svg viewBox="0 0 100 90"><path d="M50 88C20 64 2 46 2 26 2 12 13 2 27 2c10 0 18 6 23 14C55 8 63 2 73 2c14 0 25 10 25 24 0 20-18 38-48 62z" fill="#8c3b38"/></svg></span>
+    <button class="heart reveal" aria-label="Open the RSVP form">
+      <span class="hshape" data-art="heart-card"><svg viewBox="0 0 100 90"><path d="M50 88C20 64 2 46 2 26 2 12 13 2 27 2c10 0 18 6 23 14C55 8 63 2 73 2c14 0 25 10 25 24 0 20-18 38-48 62z" fill="#8c3b38"/></svg></span>
       <span class="pcard"><span class="ph" data-art="photo-rsvp"></span></span>
       <span class="htext script">Kindly<br>Rsvp<small>Click here</small></span>
       <span class="env2 script">RH</span>
