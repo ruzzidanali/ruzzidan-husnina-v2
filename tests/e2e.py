@@ -517,8 +517,11 @@ def kindly_text_bigger_and_doily_diamond(b):
     r = p.pg.evaluate('''(() => { const t = document.querySelector('#kindly .htext'), d = document.querySelector('#kindly .k-doily');
       const m = new DOMMatrix(getComputedStyle(d).transform);
       return { size: parseFloat(getComputedStyle(t).fontSize), deg: Math.atan2(m.b, m.a) * 180 / Math.PI }; })()''')
-    assert r['size'] >= 42, r
+    assert 37 <= r['size'] <= 41, r
     assert 40 <= abs(r['deg']) <= 50, r
+    fit = p.pg.evaluate('''(() => { const d = document.querySelector('#kindly .k-doily').getBoundingClientRect(), e = document.querySelector('#kindly .env2').getBoundingClientRect();
+      return { dl: d.left, dr: d.right, el: e.left, er: e.right }; })()''')
+    assert fit['dl'] >= fit['el'] + 4 and fit['dr'] <= fit['er'] - 4, fit
     p.close()
 
 if __name__ == '__main__':
