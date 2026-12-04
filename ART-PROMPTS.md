@@ -17,7 +17,7 @@ In ChatGPT, add "on a transparent background, PNG" to the prompt, or remove the 
 | `frame-silver.png` | 1300 x 1000, transparent centre | oval frame around the story photo (your photo shows through the opening) |
 | `frame-lace.png` | 1000 x 1000, transparent centre | square lace frame around the du'a photo |
 | `heart-card.png` | 1000 x 900, transparent | the red heart behind "Kindly Rsvp" |
-| `grass.jpg` | 1080 x 400 | green band behind the countdown |
+| `grass.jpg` | 1440 x 640 | meadow band behind the countdown |
 | `og.jpg` | 1200 x 630 | the preview picture WhatsApp shows with the link (see README) |
 
 ### Prompts
@@ -45,7 +45,7 @@ The page writes "Nina & Idan" on the napkin and lets the lily show through its s
 > A deep burgundy-red paper heart card with a slightly textured matte surface, seen straight on, plain with no text, soft shadow, on a transparent background.
 
 **grass**
-> Wide photograph of lush green meadow grass with tiny white wildflowers, soft natural light, slightly dark and moody, horizontal panorama, no people, no text.
+> Photorealistic wide landscape photo of a wild meadow at dusk, seen from eye level close to the ground. Tall soft green grass fills the whole frame, dotted with small white wildflowers like Queen Anne's lace and baby's breath, some in sharp focus in the middle and the rest softly blurred in front and behind. Muted, slightly dark sage and olive greens, soft diffused light, calm and romantic, gentle film grain. No sky, no horizon, no people, no buildings, no text. Even tone across the image so white text can sit on top. Horizontal 9:4, 1440 x 640.
 
 The page writes the names, "Kindly Rsvp", the monogram and all other text itself, so ask for images without text.
 

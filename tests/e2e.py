@@ -463,6 +463,24 @@ def story_text_enters_from_left(b):
     assert abs(m[0]) < 0.5 and m[1] == '1', m
     ctx.close()
 
+@case
+def countdown_centred(b):
+    for w, h in [(320, 568), (390, 844), (480, 820)]:
+        ctx = b.new_context(viewport={'width': w, 'height': h}); pg = ctx.new_page()
+        pg.goto(URL + '#invite'); pg.wait_for_timeout(300)
+        pg.evaluate("document.getElementById('countdown').scrollIntoView({block:'center'})"); pg.wait_for_timeout(300)
+        r = pg.evaluate('''(() => { const band = document.getElementById('countdown').getBoundingClientRect();
+          const parts = [...document.querySelectorAll('#countdown > *:not([hidden])')].map(e => e.getBoundingClientRect());
+          const top = Math.min(...parts.map(p => p.top)), bottom = Math.max(...parts.map(p => p.bottom));
+          const t = document.querySelector('#countdown .script'), nums = document.getElementById('cd-nums');
+          const mid = band.left + band.width / 2, c = e => { const r = e.getBoundingClientRect(); return r.left + r.width / 2; };
+          const range = document.createRange(); range.selectNodeContents(t); const tr = range.getBoundingClientRect();
+          return { align: getComputedStyle(t).textAlign, titleOff: tr.left + tr.width / 2 - mid, numsOff: c(nums) - mid,
+            vOff: (top - band.top) - (band.bottom - bottom) }; })()''')
+        assert r['align'] == 'center' and abs(r['titleOff']) < 2 and abs(r['numsOff']) < 2, (w, r)
+        assert abs(r['vOff']) < 4, (w, r)
+        ctx.close()
+
 if __name__ == '__main__':
     failed = 0
     with sync_playwright() as pw:
