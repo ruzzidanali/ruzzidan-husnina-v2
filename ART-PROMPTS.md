@@ -18,6 +18,7 @@ In ChatGPT, add "on a transparent background, PNG" to the prompt, or remove the 
 | `frame-lace.png` | 1000 x 1000, transparent centre | square lace frame around the du'a photo |
 | `heart-card.png` | 1000 x 900, transparent | the red heart behind "Kindly Rsvp" |
 | `grass.jpg` | 1080 x 400 | green band behind the countdown |
+| `og.jpg` | 1200 x 630 | the preview picture WhatsApp shows with the link (see README) |
 
 ### Prompts
 

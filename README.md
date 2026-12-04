@@ -11,7 +11,7 @@ Phone-first digital wedding invitation in the calla-lily style. One file (`index
 
 ## Edit the details
 Everything that may change is in the `CONFIG` block near the top of the script in `index.html`:
-- `rsvpDeadline`: `'2027-06-01'` style, or `null`. After the end of that day (Malaysia time) the form closes and says RSVPs are closed. While it is set, the RSVP page shows "PLEASE RSVP BEFORE …".
+- `rsvpDeadline`: exactly `'2027-06-01'` style (a mistyped date is ignored and the form stays open), or `null`. After the end of that day (Malaysia time) the form closes and says RSVPs are closed. While it is set, the RSVP page shows "PLEASE RSVP BEFORE …".
 - `contacts`: name, label and phone for your sister and her auntie. A WhatsApp button appears once a phone number is filled in (any Malaysian format, e.g. `012-345 6789`).
 - `story`, `storyLine2`: the love-story text (the current text is a placeholder).
 
@@ -22,6 +22,7 @@ Drop the files into `assets/` with the names in `ART-PROMPTS.md`, commit and pus
 1. Create the repo `ruzzidanali/ruzzidan-husnina-v2` on GitHub and push this folder.
 2. In Vercel: Add New, Project, import the repo. Framework preset "Other", no build command, output directory `.` (root).
 3. Every push to `main` redeploys.
+4. For the WhatsApp link preview picture: add `assets/og.jpg` (1200 x 630), then un-comment the `og:image` line near the top of `index.html` and put your full Vercel link in it.
 
 ## Guests' answers
 RSVPs and wishes go to the same Supabase project as the first invitation (`cgzgjpptvwliyuqfigzd`), tables `rsvps` and `wishes`.

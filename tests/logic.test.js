@@ -4,7 +4,7 @@ const path = require('path');
 const html = fs.readFileSync(path.join(__dirname, '..', 'index.html'), 'utf8');
 const m = html.match(/\/\/ <logic>([\s\S]*?)\/\/ <\/logic>/);
 assert(m, 'logic block not found in index.html');
-const L = new Function(m[1] + '; return {CONFIG, WEDDING_AT, countdownParts, normalizePhone, validateRsvp, validateWish, postRow, rsvpOpen, formatDeadline, waLink, mapLinks, submitRsvp};')();
+const L = new Function(m[1] + '; return {CONFIG, WEDDING_AT, countdownParts, normalizePhone, validateRsvp, validateWish, postRow, rsvpOpen, formatDeadline, waLink, mapLinks, submitRsvp, validDeadline};')();
 let n = 0; const t = async (name, fn) => { await fn(); n++; console.log('ok -', name); };
 const okFetch = async () => ({ ok: true });
 
@@ -112,6 +112,21 @@ const okFetch = async () => ({ ok: true });
   await t('submit: over-long wish is rejected before any post', async () => {
     let c = 0; const r = await L.submitRsvp({ name: 'Ali', phone: '0123456789', attendance: 'hadir', pax: 1, wish: 'x'.repeat(501) }, async () => { c++; return { ok: true }; });
     assert.strictEqual(r.rsvp, 'invalid'); assert.strictEqual(c, 0);
+  });
+  await t('final fix: mistyped deadline keeps RSVP open', () => {
+    for (const bad of ['2027-6-1', '2027-06-1', '01-06-2027', 'June 1', '2027-13-01', '']) {
+      assert.strictEqual(L.rsvpOpen(new Date('2027-07-01T00:00:00+08:00'), bad), true, bad);
+      assert.strictEqual(L.validDeadline(bad), false, bad);
+    }
+    assert.strictEqual(L.validDeadline('2027-06-01'), true);
+  });
+  await t('final fix: international and dotted phone numbers', () => {
+    assert.strictEqual(L.normalizePhone('+65 9123 4567'), '+6591234567');
+    assert.strictEqual(L.normalizePhone('+44 7700 900123'), '+447700900123');
+    assert.strictEqual(L.normalizePhone('012.345.6789'), '0123456789');
+    assert.strictEqual(L.normalizePhone('+12'), null);
+    assert.strictEqual(L.waLink('+65 9123 4567'), 'https://wa.me/6591234567');
+    assert.strictEqual(L.validateRsvp({name:'Tan', phone:'+65 9123 4567', attendance:'hadir'}).ok, true);
   });
   console.log(`\n${n} passed`);
 })().catch(e => { console.error('FAIL:', e.message); process.exit(1); });

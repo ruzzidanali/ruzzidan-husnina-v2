@@ -212,6 +212,31 @@ def rsvp_back_home(b):
     assert p.active() == ['invite'], p.active()
     p.close()
 
+# ---------- Final review fixes ----------
+@case
+def back_button_returns_to_invitation(b):
+    p = Page(b); p.pg.click('#envelope'); p.pg.wait_for_timeout(1300)
+    p.pg.click('#menu a[data-view="rsvp"]'); p.pg.wait_for_timeout(150)
+    p.pg.go_back(); p.pg.wait_for_timeout(200)
+    assert p.active() == ['invite'], p.active()
+    assert p.pg.url.startswith('file://'), 'stayed on the page'
+    p.pg.go_back(); p.pg.wait_for_timeout(200)
+    assert p.active() == ['cover'], p.active()
+    p.close()
+
+@case
+def rsvp_link_opens_rsvp(b):
+    p = Page(b); p.pg.goto(URL + '#rsvp'); p.pg.wait_for_timeout(300)
+    assert p.active() == ['rsvp'], p.active()
+    p.close()
+
+@case
+def whatsapp_preview_tags(b):
+    p = Page(b)
+    assert p.pg.get_attribute('meta[property="og:title"]', 'content') == 'Ruzzidan & Husnina'
+    assert '3 July 2027' in p.pg.get_attribute('meta[property="og:description"]', 'content')
+    p.close()
+
 if __name__ == '__main__':
     failed = 0
     with sync_playwright() as pw:

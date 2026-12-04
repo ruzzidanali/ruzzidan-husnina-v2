@@ -5,6 +5,11 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Ruzzidan & Husnina</title>
 <meta name="description" content="You are invited to the wedding of Ruzzidan & Husnina, 3 July 2027, Rembau.">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Ruzzidan & Husnina">
+<meta property="og:description" content="You are invited to our wedding on Saturday, 3 July 2027 in Rembau. Tap to open the invitation.">
+<!-- After deploying, add the preview picture with the full link, e.g.
+<meta property="og:image" content="https://YOUR-SITE.vercel.app/assets/og.jpg"> -->
 <meta name="theme-color" content="#f5efe3">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -343,8 +348,8 @@ function countdownParts(now, target) {
   return { days: Math.floor(s / 86400), hours: Math.floor(s % 86400 / 3600), minutes: Math.floor(s % 3600 / 60), seconds: s % 60, passed: false };
 }
 function normalizePhone(raw) {
-  const p = String(raw == null ? '' : raw).replace(/[\s\-()]/g, '');
-  return /^(\+?60\d{8,12}|0\d{8,14})$/.test(p) ? p : null;
+  const p = String(raw == null ? '' : raw).replace(/[\s\-().]/g, '');
+  return /^(\+?60\d{8,12}|0\d{8,14}|\+\d{8,15})$/.test(p) ? p : null;
 }
 function validateRsvp({ name, phone, attendance, pax }) {
   const n = String(name || '').trim();
@@ -375,8 +380,14 @@ async function postRow(table, row, fetchFn = (...a) => fetch(...a)) {
     return { ok: !!(res && res.ok) };
   } catch (e) { return { ok: false }; }
 }
+function validDeadline(d) {
+  if (!/^\d{4}-\d{2}-\d{2}$/.test(String(d))) return false;
+  const t = new Date(d + 'T00:00:00+08:00');
+  return !isNaN(t) && new Date(t.getTime() + 8 * 36e5).toISOString().slice(0, 10) === d;
+}
 function rsvpOpen(now, deadline) {
   if (!deadline) return true;
+  if (!validDeadline(deadline)) { if (typeof console !== 'undefined') console.error('CONFIG.rsvpDeadline must look like 2027-06-01; RSVP left open.'); return true; }
   const closesAt = new Date(deadline + 'T00:00:00+08:00').getTime() + 864e5;
   return now.getTime() < closesAt;
 }
@@ -415,7 +426,9 @@ async function submitRsvp(form, fetchFn = (...a) => fetch(...a)) {
 const $ = s => document.querySelector(s);
 const reduced = matchMedia('(prefers-reduced-motion: reduce)').matches;
 
-function showView(name) {
+const VIEWS = ['cover', 'invite', 'rsvp'];
+function showView(name, push = true) {
+  if (push && location.hash.slice(1) !== name) history.pushState(null, '', name === 'cover' ? location.pathname + location.search : '#' + name);
   document.querySelectorAll('.view').forEach(v => v.classList.toggle('active', v.id === name));
   document.querySelectorAll('#menu a').forEach(a => a.classList.toggle('current', a.dataset.view === name));
   window.scrollTo(0, 0);
@@ -440,6 +453,8 @@ const lazyIO = 'IntersectionObserver' in window ? new IntersectionObserver(es =>
 }), { rootMargin: '600px 0px' }) : null;
 document.querySelectorAll('[data-art]').forEach(el => (lazyIO && el.dataset.art.startsWith('photo-')) ? lazyIO.observe(el) : useAsset(el, el.dataset.art));
 
+window.addEventListener('popstate', () => { const h = location.hash.slice(1); showView(VIEWS.includes(h) ? h : 'cover', false); });
+if (VIEWS.includes(location.hash.slice(1)) && location.hash !== '#cover') showView(location.hash.slice(1), false);
 document.querySelectorAll('#menu a').forEach(a => a.addEventListener('click', e => { e.preventDefault(); showView(a.dataset.view); }));
 $('#home').addEventListener('click', () => showView('cover'));
 
@@ -508,7 +523,7 @@ document.querySelectorAll('.choice').forEach(b => b.addEventListener('click', ()
   document.querySelectorAll('.choice').forEach(x => x.classList.toggle('on', x === b));
   $('#pax-row').hidden = attendance !== 'hadir';
 }));
-if (CONFIG.rsvpDeadline) { $('#deadline-line').textContent = 'PLEASE RSVP BEFORE ' + formatDeadline(CONFIG.rsvpDeadline); $('#deadline-line').hidden = false; }
+if (validDeadline(CONFIG.rsvpDeadline)) { $('#deadline-line').textContent = 'PLEASE RSVP BEFORE ' + formatDeadline(CONFIG.rsvpDeadline); $('#deadline-line').hidden = false; }
 if (!rsvpOpen(new Date(), CONFIG.rsvpDeadline)) { $('#rsvp-form').hidden = true; $('#deadline-line').hidden = true; $('#rsvp-closed').hidden = false; }
 let sending = false;
 $('#rsvp-form').addEventListener('submit', async e => {
