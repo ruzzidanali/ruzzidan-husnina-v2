@@ -262,14 +262,36 @@ a{color:inherit}
 
 #story{padding-left:20px;padding-right:20px}
 #story .lede{max-width:none;font-size:13.5px;line-height:1.7}
+/* Wishes & Du'a */
+#wishes{background:var(--paper);min-height:100svh}
+.wishes-band{padding:46px 20px 40px;text-align:center;background-position:center 18%}
+.wishes-band h2,.wishes-band p{text-shadow:0 2px 12px rgba(0,0,0,.85),0 0 2px rgba(0,0,0,.6)}
+.wishes-band h2{font-size:clamp(40px,12vw,54px);color:#efe9dd}
+.wishes-band p{font-style:italic;font-size:14px;color:#d9d2c5;margin-top:8px}
+.wishes-wrap{padding:22px 18px 44px;text-align:center}
+#w-count{font:500 13px/1 var(--caps);letter-spacing:.14em;text-transform:uppercase;color:var(--soft);margin-bottom:18px}
+#w-count:not(:empty)::before,#w-count:not(:empty)::after{content:"\2014";margin:0 .6em;color:#c9bfae}
+#w-list{display:flex;flex-direction:column;gap:14px;text-align:center}
+.wish{background:#fbf8f2;border:1px solid #d9d0c2;border-radius:6px;padding:20px 18px 16px;outline:1px dotted rgba(150,138,120,.35);outline-offset:-7px}
+.wish-msg{font-style:italic;font-size:14.5px;line-height:1.65;color:var(--ink);white-space:pre-line;overflow-wrap:anywhere}
+.wish-name{font-size:30px;margin-top:10px;color:var(--ink);overflow-wrap:anywhere}
+.wish-date{font:500 11px/1 var(--caps);letter-spacing:.14em;color:#9a9083;margin-top:6px}
+#w-status{font-style:italic;color:var(--soft);margin:16px 0 4px;min-height:1px}
+#w-retry,#w-more,#w-leave{display:block;margin:14px auto 0;padding:9px 22px;border-radius:999px;font:600 12px var(--caps);letter-spacing:.12em;text-transform:uppercase}
+#w-retry,#w-more{border:1.2px solid var(--ink)}
+#w-leave{background:var(--taupe);color:#fff;margin-top:22px}
+#read-wishes{display:inline-block;margin-top:14px;font:600 12px/1 var(--caps);letter-spacing:.1em;text-decoration:underline;text-transform:uppercase}
+@media (max-width:400px){#menu{gap:13px;padding:0 12px;font-size:13px}}
+
 @media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
 </style>
 </head>
 <body>
 <nav id="menu" aria-label="Sections">
   <a href="#" data-view="cover" class="current">Husnina &amp; Ruzzidan</a>
-  <a href="#" data-view="invite">The Invitation</a>
+  <a href="#" data-view="invite">Invitation</a>
   <a href="#" data-view="rsvp">RSVP</a>
+  <a href="#" data-view="wishes">Wishes</a>
 </nav>
 
 <section id="cover" class="view active">
@@ -403,12 +425,28 @@ a{color:inherit}
       <p class="script">Thank you!</p>
       <p class="lede">Your RSVP has been received. We can't wait to celebrate with you.</p>
       <p class="lede" id="wish-fail" hidden>Your wish couldn't be sent, but your RSVP is saved.</p>
+      <a href="#" id="read-wishes">Read wishes from others</a>
     </div>
     <div id="rsvp-closed" hidden>
       <p class="lede">RSVPs are now closed. Please contact us if you have any questions.</p>
     </div>
 
     <a href="#" id="back-home">Back to home</a>
+  </div>
+</section>
+
+<section id="wishes" class="view">
+  <div class="wishes-band lily" data-art="lily-bg">
+    <h2 class="script">Wishes &amp; Du'a</h2>
+    <p>Words of love from our family and friends</p>
+  </div>
+  <div class="wishes-wrap">
+    <p id="w-count"></p>
+    <div id="w-list" role="list"></div>
+    <p id="w-status" role="status" aria-live="polite"></p>
+    <button id="w-retry" type="button" hidden>Try again</button>
+    <button id="w-more" type="button" hidden>Show more wishes</button>
+    <button id="w-leave" type="button">Leave your wish</button>
   </div>
 </section>
 
@@ -516,19 +554,46 @@ async function submitRsvp(form, fetchFn = (...a) => fetch(...a)) {
   for (let i = 0; i < 2; i++) if ((await postRow('wishes', wish, fetchFn)).ok) return { rsvp: 'ok', wish: 'ok' };
   return { rsvp: 'ok', wish: 'fail' };
 }
+// ---- wishes (read only; wishes are written by the RSVP form) ----
+const WISHES_PAGE = 20;
+// newest first; the next page asks for wishes older than the last one shown, so a wish
+// added meanwhile can't push an already-shown card into the next page
+function wishesUrl(before) {
+  return SUPABASE_URL + '/rest/v1/wishes?select=name,message,created_at&order=created_at.desc&limit=' + WISHES_PAGE +
+    (before ? '&created_at=lt.' + encodeURIComponent(before) : '');
+}
+function parseTotal(contentRange) {
+  const m = /\/(\d+)$/.exec(String(contentRange || ''));
+  return m ? Number(m[1]) : null;
+}
+const KL_DATE = new Intl.DateTimeFormat('en-GB', { timeZone: 'Asia/Kuala_Lumpur', day: 'numeric', month: 'numeric', year: 'numeric' });
+const MON = ['JAN', 'FEB', 'MAR', 'APR', 'MAY', 'JUN', 'JUL', 'AUG', 'SEP', 'OCT', 'NOV', 'DEC'];
+function formatWishDate(iso) {
+  const p = {}; for (const x of KL_DATE.formatToParts(new Date(iso))) p[x.type] = x.value;
+  return Number(p.day) + ' ' + MON[Number(p.month) - 1] + ' ' + p.year;
+}
+// total = how many wishes match this request (all of them on the first page, the older ones after);
+// null when the count header can't be read
+async function fetchWishes(before, fetchFn = (...a) => fetch(...a)) {
+  const res = await fetchFn(wishesUrl(before), { headers: sbHeaders({ Prefer: 'count=exact' }) });
+  if (!res || !res.ok) throw new Error('wishes request failed');
+  const rows = await res.json();
+  return { rows, total: parseTotal(res.headers && res.headers.get('content-range')) };
+}
 // </logic>
 
 // ---- UI ----
 const $ = s => document.querySelector(s);
 const reduced = matchMedia('(prefers-reduced-motion: reduce)').matches;
 
-const VIEWS = ['cover', 'invite', 'rsvp'];
+const VIEWS = ['cover', 'invite', 'rsvp', 'wishes'];
 function showView(name, push = true) {
   if (push && location.hash.slice(1) !== name) history.pushState(null, '', name === 'cover' ? location.pathname + location.search : '#' + name);
   document.querySelectorAll('.view').forEach(v => v.classList.toggle('active', v.id === name));
   document.querySelectorAll('#menu a').forEach(a => a.classList.toggle('current', a.dataset.view === name));
   window.scrollTo(0, 0);
   if (typeof syncMini === 'function') syncMini();
+  if (name === 'wishes') loadWishes(true);
 }
 
 function useAsset(el, base) {
@@ -685,6 +750,40 @@ $('#rsvp-form').addEventListener('submit', async e => {
   }
 });
 $('#back-home').addEventListener('click', e => { e.preventDefault(); showView('invite'); });
+
+// Wishes & Du'a (read only)
+var wShown = 0, wTotal = null, wLast = null, wToken = 0;
+function wishCard(w) {
+  const card = document.createElement('article'); card.className = 'wish'; card.setAttribute('role', 'listitem');
+  const msg = document.createElement('p'); msg.className = 'wish-msg'; msg.textContent = w.message;
+  const name = document.createElement('p'); name.className = 'wish-name script'; name.textContent = w.name;
+  const date = document.createElement('p'); date.className = 'wish-date'; date.textContent = w.created_at ? formatWishDate(w.created_at) : '';
+  card.append(msg, name, date); return card;
+}
+async function loadWishes(reset) {
+  if (reset) { wShown = 0; wTotal = null; wLast = null; $('#w-list').replaceChildren(); $('#w-count').textContent = ''; }
+  const token = ++wToken, first = wShown === 0;
+  $('#w-status').textContent = 'Loading wishes\u2026'; $('#w-retry').hidden = true; $('#w-more').hidden = true;
+  try {
+    const { rows, total } = await fetchWishes(wLast);
+    if (token !== wToken) return;            // a newer load started; drop this one
+    for (const r of rows) $('#w-list').append(wishCard(r));
+    if (rows.length) wLast = rows[rows.length - 1].created_at;
+    // first page: total is everything; later pages: total is what was still left before this batch
+    if (total != null) wTotal = first ? total : wShown + total;
+    wShown += rows.length;
+    $('#w-count').textContent = wTotal ? wTotal + (wTotal === 1 ? ' wish' : ' wishes') : '';
+    $('#w-status').textContent = wShown ? '' : 'Be the first to leave a wish';
+    $('#w-more').hidden = total != null ? wShown >= wTotal : rows.length < WISHES_PAGE;
+  } catch (e) {
+    if (token !== wToken) return;
+    $('#w-status').textContent = "Wishes couldn't load. Please try again."; $('#w-retry').hidden = false;
+  }
+}
+$('#w-more').addEventListener('click', () => loadWishes(false));
+$('#w-retry').addEventListener('click', () => loadWishes(wShown === 0));
+$('#w-leave').addEventListener('click', () => showView('rsvp'));
+$('#read-wishes').addEventListener('click', e => { e.preventDefault(); showView('wishes'); });
 
 // reveal on scroll
 if (reduced || !('IntersectionObserver' in window)) document.querySelectorAll('.reveal').forEach(e => e.classList.add('in'));
