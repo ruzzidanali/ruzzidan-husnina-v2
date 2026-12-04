@@ -511,6 +511,16 @@ def kindly_layers_and_logo_fit(b):
     p.pg.locator('#kindly').screenshot(path=OUT + '/8-kindly.png')
     p.close()
 
+@case
+def kindly_text_bigger_and_doily_diamond(b):
+    p = Page(b); p.pg.goto(URL + '#invite'); p.pg.wait_for_timeout(300)
+    r = p.pg.evaluate('''(() => { const t = document.querySelector('#kindly .htext'), d = document.querySelector('#kindly .k-doily');
+      const m = new DOMMatrix(getComputedStyle(d).transform);
+      return { size: parseFloat(getComputedStyle(t).fontSize), deg: Math.atan2(m.b, m.a) * 180 / Math.PI }; })()''')
+    assert r['size'] >= 42, r
+    assert 40 <= abs(r['deg']) <= 50, r
+    p.close()
+
 if __name__ == '__main__':
     failed = 0
     with sync_playwright() as pw:
