@@ -481,6 +481,13 @@ def countdown_centred(b):
         assert abs(r['vOff']) < 4, (w, r)
         ctx.close()
 
+@case
+def countdown_uses_grass_art(b):
+    p = Page(b); p.pg.goto(URL + '#invite'); p.pg.wait_for_timeout(600)
+    assert p.pg.evaluate("document.getElementById('countdown').classList.contains('has-art')")
+    assert 'grass' in p.pg.evaluate("getComputedStyle(document.getElementById('countdown')).backgroundImage")
+    p.close()
+
 if __name__ == '__main__':
     failed = 0
     with sync_playwright() as pw:
