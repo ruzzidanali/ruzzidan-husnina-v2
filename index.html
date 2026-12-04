@@ -153,25 +153,26 @@ a{color:inherit}
 
 /* kindly rsvp */
 #kindly{padding:44px 20px 50px}
-.heart{position:relative;display:block;width:min(86vw,340px);aspect-ratio:1;margin:0 auto}
-.heart>span{position:absolute;display:block}
-/* the envelope back and front share one box and one tilt, so the pocket lines up with the back */
-.heart .k-back,.heart .env2{left:16%;top:40%;width:68%;height:44%;transform:rotate(-5deg);background:center/100% 100% no-repeat}
-.heart .k-back{z-index:1;background-color:#e6e0d5;clip-path:polygon(0 0,50% -38%,100% 0,100% 100%,0 100%);top:40%}
+.heart{position:relative;display:block;width:min(86vw,340px);aspect-ratio:1/1.12;margin:0 auto}
+.heart>span{position:absolute;display:block;background:center/100% 100% no-repeat}
+/* envelope back and front share one box and one tilt, so the pocket lines up with the back */
+.heart .k-back,.heart .env2{left:20%;top:34%;width:60%;aspect-ratio:.8391;transform:rotate(-5deg)}
+.heart .k-back{z-index:1;background-color:#e6e0d5;clip-path:polygon(0 38.6%,50% 0,100% 38.6%,100% 100%,0 100%)}
 .heart .k-back.has-art{background-color:transparent;clip-path:none}
-.heart .k-doily{z-index:2;left:30%;top:7%;width:46%;aspect-ratio:1;transform:rotate(-12deg);background:center/contain no-repeat;opacity:.95}
+.heart .k-doily{z-index:2;left:31%;top:20%;width:46%;aspect-ratio:1;transform:rotate(-12deg);background-size:contain}
 .heart .k-doily:not(.has-art){display:none}
-.heart .hshape{z-index:3;left:33%;top:13%;width:52%;height:47%;transform:rotate(-10deg);background:center/contain no-repeat}
+.heart .hshape{z-index:3;left:36%;top:33%;width:50%;aspect-ratio:1.109;transform:rotate(-10deg);background-size:contain}
 .heart .hshape svg{width:100%;height:100%;display:block}
 .heart .hshape.has-art svg{display:none}
-.heart .htext{position:absolute;inset:16% 6% 30% 16%;color:#f3e7e2;text-align:center;font-size:clamp(30px,9vw,40px);line-height:.9;display:flex;flex-direction:column;justify-content:center}
+.heart .htext{position:absolute;inset:14% 8% 30% 12%;color:#f3e7e2;text-align:center;font-size:clamp(30px,9vw,40px);line-height:.9;display:flex;flex-direction:column;justify-content:center}
 .heart .htext small{display:block;font:500 11px/1 var(--caps);letter-spacing:.1em;text-decoration:underline;margin-top:8px}
-.heart .pcard{z-index:4;left:22%;top:27%;width:25%;aspect-ratio:.8;background:#f6f2ea;transform:rotate(-8deg);box-shadow:0 8px 18px rgba(0,0,0,.4)}
-.heart .pcard .ph{position:absolute;left:8%;right:8%;top:7%;bottom:22%;background:#d9d3c8 center/cover no-repeat}
-.heart .pcard.has-art{background:transparent;box-shadow:none}
-.heart .env2{z-index:5;background-color:#efeae1;clip-path:polygon(0 0,50% 42%,100% 0,100% 100%,0 100%);box-shadow:none;color:#4a443d}
+.heart .pcard{z-index:4;left:21%;top:40%;width:26%;aspect-ratio:.7719;background-color:#f6f2ea;transform:rotate(-8deg);filter:drop-shadow(0 6px 10px rgba(0,0,0,.35))}
+.heart .pcard .ph{position:absolute;left:5%;right:5.1%;top:4.5%;bottom:21.5%;background:#d9d3c8 center 30%/cover no-repeat}
+.heart .pcard .frame-art{background-size:100% 100%}
+.heart .pcard.has-art{background-color:transparent}
+.heart .env2{z-index:5;background-color:#efeae1;clip-path:polygon(0 38.6%,50% 61.5%,100% 38.6%,100% 100%,0 100%);color:#4a443d}
 .heart .env2.has-art{background-color:transparent;clip-path:none}
-.heart .env2 .mono-logo{position:absolute;left:38%;top:57%;width:24%}
+.heart .env2 .mono-logo{position:absolute;left:39%;top:79.6%;width:22%}
 
 /* timeline */
 .tl{display:grid;grid-template-columns:repeat(6,1fr);gap:24px 6px;margin-top:6px}

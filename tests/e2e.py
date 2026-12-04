@@ -503,8 +503,11 @@ def kindly_layers_and_logo_fit(b):
         heartText: q('.hshape .htext') && q('.hshape .htext').innerText.replace(/\s+/g, ' ').trim() }; })()''')
     assert r, 'missing layers'
     assert r['z'] == sorted(r['z']) and len(set(r['z'])) == 5, r
-    assert abs(r['cx'] - 0.5) < 0.02 and 0.6 < r['cy'] < 0.8 and 0.2 <= r['w'] <= 0.28, r
+    # real envelope: the lace V tip sits at ~86% of its height, so the logo goes in the plain paper below it
+    assert abs(r['cx'] - 0.5) < 0.02 and 0.87 < r['cy'] < 0.95 and 0.18 <= r['w'] <= 0.26, r
     assert r['photoIn'] and r['heartText'].lower().startswith('kindly rsvp'), r
+    arts = p.pg.evaluate("['.k-back', '.k-doily', '.hshape', '.env2', '.pcard', '.pcard .ph'].map(s => document.querySelector('#kindly ' + s).classList.contains('has-art'))")
+    assert all(arts), arts
     p.pg.locator('#kindly').screenshot(path=OUT + '/8-kindly.png')
     p.close()
 

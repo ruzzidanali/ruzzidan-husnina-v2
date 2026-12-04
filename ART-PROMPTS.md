@@ -17,7 +17,7 @@ In ChatGPT, add "on a transparent background, PNG" to the prompt, or remove the 
 | `frame-silver.png` | 1300 x 1000, transparent centre | oval frame around the story photo (your photo shows through the opening) |
 | `frame-lace.png` | 1000 x 1000, transparent centre | square lace frame around the du'a photo |
 | `heart-card.png` | 1000 x 900, transparent | the red heart in the Kindly RSVP section (the page writes "Kindly Rsvp / Click here" on it) |
-| `kindly-envelope.png` | 1200 x 1000, transparent | the open envelope in the Kindly RSVP section (Claude splits it into back and front so the heart and polaroid sit inside) |
+| `kindly-envelope.png` | 1200 x 1000, transparent | the open envelope in the Kindly RSVP section (split into `kindly-env-back` and `kindly-env-front` so the heart and polaroid sit inside; the plain paper under the lace was lengthened to fit the logo) |
 | `polaroid.png` | 800 x 1000, transparent window | the polaroid frame around your RSVP photo |
 | `grass.jpg` | 1440 x 640 | meadow band behind the countdown |
 | `og.jpg` | 1200 x 630 | the preview picture WhatsApp shows with the link (see README) |
