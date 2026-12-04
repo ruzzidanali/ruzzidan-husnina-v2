@@ -4,8 +4,123 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Ruzzidan & Husnina</title>
+<meta name="description" content="You are invited to the wedding of Ruzzidan & Husnina, 3 July 2027, Rembau.">
+<meta name="theme-color" content="#f5efe3">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Pinyon+Script&family=Lora:ital,wght@0,400;0,500;0,600;1,400&family=Cormorant+Garamond:wght@500;600&display=swap" rel="stylesheet">
+<style>
+:root{--cream:#f5efe3;--paper:#f8f3ea;--ink:#2b2622;--soft:#6d645b;--dark:#0e0e0c;--taupe:#b2a797;--taupe2:#d8d0c3;--wine:#8c3b38;
+  --script:'Pinyon Script','Snell Roundhand','Apple Chancery',cursive;--serif:'Lora',Georgia,'Times New Roman',serif;--caps:'Cormorant Garamond',Georgia,serif}
+*{box-sizing:border-box;margin:0;padding:0}
+html{background:#1a1916;-webkit-text-size-adjust:100%}
+body{max-width:480px;margin:0 auto;min-height:100vh;background:var(--cream);color:var(--ink);font:400 15px/1.6 var(--serif);overflow-x:hidden}
+button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
+a{color:inherit}
+.script{font-family:var(--script);font-weight:400;line-height:1.05}
+.caps{font-family:var(--caps);letter-spacing:.08em;text-transform:uppercase}
+[hidden]{display:none!important}
+
+/* menu */
+#menu{position:fixed;top:0;left:50%;transform:translateX(-50%);width:100%;max-width:480px;height:48px;z-index:50;background:var(--cream);
+  display:flex;justify-content:flex-end;align-items:center;gap:22px;padding:0 18px;font-size:14px;box-shadow:0 1px 0 rgba(0,0,0,.04)}
+#menu a{text-decoration:none;color:#8d857b;white-space:nowrap}
+#menu a.current{color:var(--ink);font-weight:600}
+
+.view{display:none;padding-top:48px}
+.view.active{display:block}
+
+/* dark lily backdrop (stand-in until assets/lily-bg.* exists) */
+.lily{position:relative;background:radial-gradient(120% 70% at 20% 10%,#2c2d26 0,#141410 45%,#0a0a08 100%);color:#efe9dd;overflow:hidden;background-size:cover;background-position:center}
+.lily .stem{position:absolute;pointer-events:none;opacity:.9}
+.lily.has-art .stem{display:none}
+.lily>*:not(.stem){position:relative;z-index:1}
+#home{position:absolute!important}
+
+/* cover */
+#cover .lily{min-height:calc(100svh - 48px);display:flex;flex-direction:column;align-items:center;padding:16vh 24px 40px;text-align:center}
+.kicker{font:500 13px/1 var(--caps);letter-spacing:.12em;text-transform:uppercase}
+.names-big{font-size:58px;margin:14px 0 30px;text-shadow:0 2px 18px rgba(0,0,0,.5)}
+.names-big span{display:block}
+.names-big span+span{padding-left:1.4em}
+#envelope{position:relative;width:min(78vw,300px);aspect-ratio:1.5;margin-top:8px;perspective:900px;filter:drop-shadow(0 18px 30px rgba(0,0,0,.55))}
+.env-body{position:absolute;inset:0;background:linear-gradient(160deg,#f4f0e8,#ddd6ca);border-radius:3px;overflow:hidden}
+.env-body::before{content:"";position:absolute;inset:0;background:linear-gradient(to top right,transparent 49.5%,rgba(0,0,0,.06) 50%,transparent 50.5%),linear-gradient(to top left,transparent 49.5%,rgba(0,0,0,.06) 50%,transparent 50.5%)}
+.flap{position:absolute;left:0;right:0;top:0;height:62%;transform-origin:top;transition:transform .8s cubic-bezier(.5,0,.3,1);z-index:2;
+  clip-path:polygon(0 0,100% 0,50% 100%);background:linear-gradient(#efeae0,#e2dbcf)}
+.mono{position:absolute;left:50%;top:56%;transform:translate(-50%,-50%);z-index:3;font-size:46px;color:#3b3631;pointer-events:none;letter-spacing:-.12em}
+#envelope.open .flap{transform:rotateX(180deg)}
+#envelope.has-art .env-body,#envelope.has-art .flap{display:none}
+#envelope.has-art{background-size:contain;background-repeat:no-repeat;background-position:center}
+.hint{margin-top:22px;font:500 13px/1 var(--caps);letter-spacing:.12em;opacity:.85}
+#cover.leaving .lily{animation:fadeout .5s ease .55s forwards}
+@keyframes fadeout{to{opacity:0}}
+
+/* opening card */
+#opening{min-height:62vh;display:flex;flex-direction:column;align-items:center;justify-content:flex-end;padding:72px 24px 26px}
+#home{position:absolute;top:14px;left:14px;width:30px;height:30px;border-radius:50%;background:#f1ece2;color:#222;display:grid;place-items:center}
+.lace-card{width:min(64vw,250px);aspect-ratio:1;display:grid;place-items:center;text-align:center;
+  background:radial-gradient(circle,rgba(240,234,222,.16) 1px,transparent 1.6px) 0 0/7px 7px,rgba(235,228,214,.14);border:1px solid rgba(240,234,222,.35);border-radius:22px;box-shadow:0 0 0 6px rgba(240,234,222,.06);background-size:7px 7px,cover;background-position:center}
+.lace-card.has-art{background-color:transparent;border:0;box-shadow:none}
+.lace-card .script{font-size:34px;color:#d9d0c0}
+.married{font-size:34px;margin:18px 0 22px;color:#efe9dd}
+#player{width:100%;max-width:260px;text-align:center}
+#player .caps{font-size:12px;font-weight:600}
+#progress{height:3px;background:rgba(255,255,255,.25);border-radius:2px;margin:10px 0 8px;overflow:hidden}
+#progress i{display:block;height:100%;width:0;background:#efe9dd}
+.ctrls{display:flex;justify-content:center;gap:22px}
+.ctrls button{width:28px;height:28px;display:grid;place-items:center}
+.ctrls svg{width:16px;height:16px;fill:#efe9dd}
+
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+</style>
 </head>
 <body>
+<nav id="menu" aria-label="Sections">
+  <a href="#" data-view="cover" class="current">Ruzzidan &amp; Husnina</a>
+  <a href="#" data-view="invite">The Invitation</a>
+  <a href="#" data-view="rsvp">RSVP</a>
+</nav>
+
+<section id="cover" class="view active">
+  <div class="lily" data-art="lily-bg">
+    <svg class="stem" viewBox="0 0 200 520" style="left:-30px;top:-20px;width:62%" aria-hidden="true"><defs><linearGradient id="pet" x1="0" x2="1"><stop offset="0" stop-color="#cfc8b6"/><stop offset=".6" stop-color="#eee8da"/><stop offset="1" stop-color="#a9a28f"/></linearGradient></defs><path d="M96 170 C 92 280 104 400 90 520" stroke="#3f5134" stroke-width="9" fill="none"/><path d="M40 40 C 90 0 170 20 180 70 C 150 70 140 110 120 170 C 104 190 86 180 84 160 C 70 110 30 90 40 40Z" fill="url(#pet)"/><path d="M120 168 C 126 120 150 88 178 72" stroke="#8d8673" stroke-width="2" fill="none"/></svg>
+<svg class="stem" viewBox="0 0 120 600" style="right:-10px;top:40px;width:34%;opacity:.7" aria-hidden="true"><path d="M60 0 C 70 200 40 380 64 600" stroke="#33432c" stroke-width="10" fill="none"/><path d="M64 40 C 100 160 110 300 84 600" stroke="#2a3825" stroke-width="7" fill="none"/></svg>
+    <p class="kicker">We're getting married</p>
+    <h1 class="names-big script"><span>Ruzzidan</span><span>&amp; Husnina</span></h1>
+    <button id="envelope" data-art="envelope" aria-label="Open the invitation">
+      <span class="env-body"></span><span class="flap"></span>
+      <span class="mono script" aria-hidden="true">RH</span>
+    </button>
+    <p class="hint">Click envelope to open</p>
+  </div>
+</section>
+
+<main id="invite" class="view">
+  <section id="opening" class="lily" data-art="lily-bg">
+    <svg class="stem" viewBox="0 0 200 520" style="left:-30px;top:-20px;width:62%" aria-hidden="true"><defs><linearGradient id="pet" x1="0" x2="1"><stop offset="0" stop-color="#cfc8b6"/><stop offset=".6" stop-color="#eee8da"/><stop offset="1" stop-color="#a9a28f"/></linearGradient></defs><path d="M96 170 C 92 280 104 400 90 520" stroke="#3f5134" stroke-width="9" fill="none"/><path d="M40 40 C 90 0 170 20 180 70 C 150 70 140 110 120 170 C 104 190 86 180 84 160 C 70 110 30 90 40 40Z" fill="url(#pet)"/><path d="M120 168 C 126 120 150 88 178 72" stroke="#8d8673" stroke-width="2" fill="none"/></svg>
+<svg class="stem" viewBox="0 0 120 600" style="right:-10px;top:40px;width:34%;opacity:.7" aria-hidden="true"><path d="M60 0 C 70 200 40 380 64 600" stroke="#33432c" stroke-width="10" fill="none"/><path d="M64 40 C 100 160 110 300 84 600" stroke="#2a3825" stroke-width="7" fill="none"/></svg>
+    <button id="home" aria-label="Back to cover"><svg width="14" height="14" viewBox="0 0 16 16"><path d="M8 1 1 7h2v8h4v-5h2v5h4V7h2z" fill="currentColor"/></svg></button>
+    <div class="lace-card" data-art="lace-card"><p class="script">Ruzzidan<br>&amp; Husnina</p></div>
+    <p class="married script">Are getting married!</p>
+    <div id="player" hidden>
+      <p class="caps">Click to play our song</p>
+      <div id="progress"><i></i></div>
+      <div class="ctrls">
+        <button id="prev" aria-label="Restart"><svg viewBox="0 0 16 16"><path d="M8 8l7-6v12zM1 8l7-6v12z"/></svg></button>
+        <button id="play" aria-label="Play"><svg viewBox="0 0 16 16"><path d="M3 1l11 7-11 7z"/></svg></button>
+        <button id="next" aria-label="Restart"><svg viewBox="0 0 16 16"><path d="M8 8 1 2v12zm7 0L8 2v12z"/></svg></button>
+      </div>
+    </div>
+  </section>
+  <!-- SECTIONS -->
+</main>
+
+<section id="rsvp" class="view">
+  <!-- RSVP -->
+</section>
+
+<audio id="song" src="assets/song.mp3" preload="metadata" loop></audio>
 <script>
 // <logic>
 // ---- Edit these. Everything a guest reads that may change lives here. ----
@@ -104,6 +219,53 @@ async function submitRsvp(form, fetchFn = (...a) => fetch(...a)) {
   return { rsvp: 'ok', wish: 'fail' };
 }
 // </logic>
+
+// ---- UI ----
+const $ = s => document.querySelector(s);
+const reduced = matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+function showView(name) {
+  document.querySelectorAll('.view').forEach(v => v.classList.toggle('active', v.id === name));
+  document.querySelectorAll('#menu a').forEach(a => a.classList.toggle('current', a.dataset.view === name));
+  window.scrollTo(0, 0);
+}
+
+function useAsset(el, base) {
+  const exts = ['webp', 'png', 'jpg'];
+  (function next(i) {
+    if (i >= exts.length) return;
+    const src = 'assets/' + base + '.' + exts[i], img = new Image();
+    img.onload = () => {
+      if (el.tagName === 'IMG') el.src = src; else el.style.backgroundImage = 'url("' + src + '")';
+      el.classList.add('has-art');
+    };
+    img.onerror = () => next(i + 1);
+    img.src = src;
+  })(0);
+}
+document.querySelectorAll('[data-art]').forEach(el => useAsset(el, el.dataset.art));
+
+document.querySelectorAll('#menu a').forEach(a => a.addEventListener('click', e => { e.preventDefault(); showView(a.dataset.view); }));
+$('#home').addEventListener('click', () => showView('cover'));
+
+// song
+const song = $('#song'), playBtn = $('#play');
+const ICON_PLAY = '<path d="M3 1l11 7-11 7z"/>', ICON_PAUSE = '<path d="M3 1h4v14H3zM10 1h4v14h-4z"/>';
+function syncPlay() { playBtn.querySelector('svg').innerHTML = song.paused ? ICON_PLAY : ICON_PAUSE; playBtn.setAttribute('aria-label', song.paused ? 'Play' : 'Pause'); }
+song.addEventListener('loadedmetadata', () => { $('#player').hidden = false; });
+song.addEventListener('error', () => { $('#player').hidden = true; });
+song.addEventListener('play', syncPlay); song.addEventListener('pause', syncPlay);
+song.addEventListener('timeupdate', () => { $('#progress i').style.width = (song.duration ? song.currentTime / song.duration * 100 : 0) + '%'; });
+playBtn.addEventListener('click', () => { song.paused ? song.play().catch(() => {}) : song.pause(); });
+['#prev', '#next'].forEach(s => $(s).addEventListener('click', () => { song.currentTime = 0; }));
+
+// envelope
+$('#envelope').addEventListener('click', () => {
+  song.play().catch(() => {});
+  if (reduced) return showView('invite');
+  $('#envelope').classList.add('open'); $('#cover').classList.add('leaving');
+  setTimeout(() => { showView('invite'); $('#envelope').classList.remove('open'); $('#cover').classList.remove('leaving'); }, 1100);
+});
 </script>
 </body>
 </html>
