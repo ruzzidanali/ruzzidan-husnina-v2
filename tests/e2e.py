@@ -408,6 +408,36 @@ def napkin_clear_of_title_and_higher(b):
         assert r['napkinTop'] <= 0.16 * r['oh'] + 40, (w, r)
         ctx.close()
 
+@case
+def story_lines_run_wide(b):
+    for w, h in [(320, 568), (390, 844), (480, 820)]:
+        ctx = b.new_context(viewport={'width': w, 'height': h}); pg = ctx.new_page()
+        pg.goto(URL + '#invite'); pg.wait_for_timeout(300)
+        r = pg.evaluate('''(() => { const p = document.getElementById('story-text').getBoundingClientRect(), s = document.getElementById('story').getBoundingClientRect();
+          return { ratio: p.width / s.width }; })()''')
+        assert r['ratio'] >= 0.86, (w, r)
+        ctx.close()
+
+@case
+def frame_art_sits_above_photo(b):
+    p = Page(b); p.pg.goto(URL + '#invite'); p.pg.wait_for_timeout(300)
+    for sec in ['story', 'dua']:
+        r = p.pg.evaluate('''(sec => { const f = document.querySelector('#' + sec + ' .frame'), a = f.querySelector('.frame-art'), ph = f.querySelector('.ph');
+          if (!a || !ph) return null; const ar = a.getBoundingClientRect(), fr = f.getBoundingClientRect(), x = fr.left + fr.width / 2, y = fr.top + 4;
+          return { after: !!(ph.compareDocumentPosition(a) & Node.DOCUMENT_POSITION_FOLLOWING), pos: getComputedStyle(a).position, cover: Math.abs(ar.width - fr.width) < 1 && Math.abs(ar.height - fr.height) < 1,
+            pe: getComputedStyle(a).pointerEvents }; })''', sec)
+        assert r and r['after'] and r['pos'] == 'absolute' and r['cover'] and r['pe'] == 'none', (sec, r)
+    p.close()
+
+@case
+def deep_links_start_whole_page(b):
+    for h in ['#invite', '#rsvp']:
+        ctx = b.new_context(viewport={'width': 390, 'height': 844}); pg = ctx.new_page()
+        pg.goto(URL + h); pg.wait_for_timeout(1500)
+        r = pg.evaluate("[document.getElementById('cd-d').textContent, document.getElementById('story-text').textContent.length, typeof renderContacts === 'function' && document.querySelectorAll('#contact .contact').length]")
+        assert r[0] != '000' and r[1] > 50 and r[2] == 2, (h, r)
+        ctx.close()
+
 if __name__ == '__main__':
     failed = 0
     with sync_playwright() as pw:

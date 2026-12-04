@@ -14,7 +14,7 @@ In ChatGPT, add "on a transparent background, PNG" to the prompt, or remove the 
 | `lily-bg.jpg` | 1080 x 1920 | dark backdrop on the cover, opening card, Kindly RSVP and du'a sections |
 | `envelope.png` | 1200 x 800, transparent | the envelope on the cover |
 | `lace-card.png` | 1200 x 1200, transparent | the lace napkin on the opening screen (the page writes "Nina & Idan" on it) |
-| `frame-silver.png` | 1200 x 920, transparent centre | oval frame around the story photo |
+| `frame-silver.png` | 1300 x 1000, transparent centre | oval frame around the story photo (your photo shows through the opening) |
 | `frame-lace.png` | 1000 x 1000, transparent centre | square lace frame around the du'a photo |
 | `heart-card.png` | 1000 x 900, transparent | the red heart behind "Kindly Rsvp" |
 | `grass.jpg` | 1080 x 400 | green band behind the countdown |
@@ -36,7 +36,7 @@ The page puts your RH logo and "Click envelope to open" on the envelope itself, 
 The page writes "Nina & Idan" on the napkin and lets the lily show through its sheer centre, so ask for an empty centre and a transparent background.
 
 **frame-silver**
-> An ornate antique silver baroque oval mirror frame with scrolls and leaves, polished metal with soft reflections, seen straight on, the inside of the oval completely empty and transparent, on a transparent background, horizontal.
+> Photorealistic product photo of an ornate antique silver baroque picture frame, horizontal oval, seen perfectly straight on. Heavy cast silver with deep scrolls, acanthus leaves, small flowers and a beaded inner rim, polished highlights and darker tarnish in the recesses, like a Victorian mirror frame. The frame is a thick band about one tenth of the width all round, and the oval opening takes up most of the inside. The opening is completely empty and transparent, with no glass, photo, mirror or background inside it. Soft studio light from the upper left, no shadow on the background. Transparent background, PNG, landscape 4:3, 1300 x 1000.
 
 **frame-lace**
 > A square cream lace frame with scalloped floral lace border, like a vintage doily with a square opening, seen straight on, the centre completely empty and transparent, on a transparent background.
