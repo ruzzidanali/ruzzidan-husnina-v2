@@ -22,7 +22,7 @@ Drop the files into `assets/` with the names in `ART-PROMPTS.md`, commit and pus
 1. Create the repo `ruzzidanali/ruzzidan-husnina-v2` on GitHub and push this folder.
 2. In Vercel: Add New, Project, import the repo. Framework preset "Other", no build command, output directory `.` (root).
 3. Every push to `main` redeploys.
-4. For the WhatsApp link preview picture: add `assets/og.jpg` (1200 x 630), then un-comment the `og:image` line near the top of `index.html` and put your full Vercel link in it.
+4. The WhatsApp preview picture is `assets/og.jpg` (1200 x 630). Live site: https://ruzzidan-husnina-v2.vercel.app/ (if the address changes, update the `og:url` and `og:image` lines near the top of `index.html`).
 
 ## Guests' answers
 RSVPs and wishes go to the same Supabase project as the first invitation (`cgzgjpptvwliyuqfigzd`), tables `rsvps` and `wishes`.

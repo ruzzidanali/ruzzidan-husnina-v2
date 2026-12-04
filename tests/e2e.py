@@ -235,6 +235,9 @@ def whatsapp_preview_tags(b):
     p = Page(b)
     assert p.pg.get_attribute('meta[property="og:title"]', 'content') == 'Ruzzidan & Husnina'
     assert '3 July 2027' in p.pg.get_attribute('meta[property="og:description"]', 'content')
+    assert p.pg.get_attribute('meta[property="og:image"]', 'content') == 'https://ruzzidan-husnina-v2.vercel.app/assets/og.jpg'
+    assert p.pg.get_attribute('meta[property="og:url"]', 'content') == 'https://ruzzidan-husnina-v2.vercel.app/'
+    assert os.path.exists(os.path.join(os.path.dirname(__file__), '..', 'assets', 'og.jpg'))
     p.close()
 
 # ---------- Cover round 2 ----------
