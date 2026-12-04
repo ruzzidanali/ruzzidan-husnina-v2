@@ -74,7 +74,7 @@ a{color:inherit}
 @keyframes fadeout{to{opacity:0}}
 
 /* opening card */
-#opening{min-height:62vh;display:flex;flex-direction:column;align-items:center;justify-content:flex-end;padding:72px 24px 26px}
+#opening{min-height:62vh;display:flex;flex-direction:column;align-items:center;justify-content:flex-start;padding:max(60px,11vh) 24px 26px}
 #home{position:absolute;top:14px;left:14px;width:30px;height:30px;border-radius:50%;background:#f1ece2;color:#222;display:grid;place-items:center}
 .lace-card{width:min(62vw,260px);aspect-ratio:1;display:grid;place-items:center;text-align:center;
   background:radial-gradient(circle,rgba(240,234,222,.2) 1px,transparent 1.6px) 0 0/7px 7px,rgba(235,228,214,.16);border:1px solid rgba(240,234,222,.35);border-radius:22px;box-shadow:0 0 0 6px rgba(240,234,222,.06);background-size:7px 7px,cover;background-position:center}
@@ -82,11 +82,11 @@ a{color:inherit}
 #invite.active .lace-card{animation:napkinIn 1.6s ease .15s both}
 @keyframes napkinIn{from{opacity:0;transform:scale(.96)}to{opacity:1;transform:none}}
 .napkin-names{transform:rotate(-12deg);font-size:clamp(28px,8.6vw,36px);line-height:1;color:#d6cdbe;margin:-6% 0 0 -8%}
-.lace-card.has-art .napkin-names{color:rgba(105,97,88,.82)}
+.lace-card.has-art .napkin-names{color:rgba(92,85,77,.88)}
 .napkin-names span{display:block}
 .napkin-names span:first-child{padding-right:1.3em}
 .napkin-names span+span{padding-left:1.5em}
-.married{font-size:34px;margin:-34px 0 22px;color:#efe9dd;position:relative;text-shadow:0 2px 12px rgba(0,0,0,.45)}
+.married{font-size:34px;margin:14px 0 20px;color:#efe9dd;position:relative;text-shadow:0 2px 12px rgba(0,0,0,.45)}
 #player{width:100%;max-width:270px;text-align:center}
 #player .caps{font:600 12px/1 var(--serif);letter-spacing:.02em;text-transform:uppercase}
 .times{display:flex;align-items:center;gap:8px;margin:10px 0 8px;font-size:9px;color:#d9d2c5;font-variant-numeric:tabular-nums}
@@ -217,6 +217,7 @@ a{color:inherit}
 @keyframes eq{0%,100%{height:25%}50%{height:100%}}
 #player .eq{display:inline-flex;align-items:flex-end;gap:2px;height:10px;margin-left:6px;vertical-align:0}
 #player .eq i{width:2px;height:30%;background:currentColor}
+#player:not(.playing) .eq{display:none}
 #player.playing .eq i{animation:eq 1s ease-in-out infinite}
 #player.playing .eq i:nth-child(2){animation-delay:-.4s}
 #player.playing .eq i:nth-child(3){animation-delay:-.75s}

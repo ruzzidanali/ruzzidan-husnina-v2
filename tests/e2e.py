@@ -396,6 +396,18 @@ def player_shows_with_real_song_file(b):
     assert not errs, errs
     ctx.close()
 
+@case
+def napkin_clear_of_title_and_higher(b):
+    for w, h in [(320, 568), (390, 844), (430, 932)]:
+        ctx = b.new_context(viewport={'width': w, 'height': h}); pg = ctx.new_page()
+        pg.goto(URL); pg.wait_for_timeout(600); pg.click('#envelope'); pg.wait_for_timeout(2600)
+        r = pg.evaluate('''(() => { const o = document.getElementById('opening').getBoundingClientRect(),
+          n = document.querySelector('#opening .lace-card').getBoundingClientRect(), t = document.querySelector('#opening .married').getBoundingClientRect();
+          return { gap: t.top - n.bottom, napkinTop: n.top - o.top, oh: o.height }; })()''')
+        assert r['gap'] >= 8, (w, r)
+        assert r['napkinTop'] <= 0.16 * r['oh'] + 40, (w, r)
+        ctx.close()
+
 if __name__ == '__main__':
     failed = 0
     with sync_playwright() as pw:
