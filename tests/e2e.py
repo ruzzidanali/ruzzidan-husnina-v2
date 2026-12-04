@@ -893,16 +893,17 @@ def notes_calm_transitions(b):
     p.close()
 
 @case
-def notes_centred_on_one_screen(b):
+def notes_sit_high_on_one_screen(b):
+    # the note starts about 9% of the screen below the arrows (Ruzzidan's red line), not centred
     for w, h in [(320, 568), (390, 844), (430, 932)]:
         p = Page(b, wishes=[{'name': 'Kak Long', 'message': 'Tahniah! Semoga berbahagia hingga ke Jannah.', 'created_at': '2026-12-04T02:00:00Z'},
                             {'name': 'B', 'message': 'hi', 'created_at': '2026-12-03T02:00:00Z'}], width=w, height=h)
         p.pg.click('#menu a[data-view="wishes"]'); p.pg.wait_for_timeout(2800)
-        r = p.pg.evaluate('''(() => { const st = document.getElementById('w-stage').getBoundingClientRect(),
+        r = p.pg.evaluate('''(() => { const nav = document.getElementById('w-nav').getBoundingClientRect(),
             n = document.querySelector('#w-stage .note:not(.leave)').getBoundingClientRect(), lv = document.getElementById('w-leave').getBoundingClientRect();
-            return { noteMid: (n.top + n.bottom) / 2, stageMid: (st.top + st.bottom) / 2, leaveBottom: lv.bottom, vh: innerHeight,
-                     scroll: document.documentElement.scrollHeight }; })()''')
-        assert abs(r['noteMid'] - r['stageMid']) < 8, (w, h, r)
+            return { gap: n.top - nav.bottom, vh: innerHeight, leaveBottom: lv.bottom, scroll: document.documentElement.scrollHeight }; })()''')
+        want = 0.09 * r['vh']
+        assert abs(r['gap'] - want) < 14, (w, h, round(r['gap']), round(want))
         assert r['scroll'] <= r['vh'] + 1 and r['leaveBottom'] >= r['vh'] - 90, (w, h, r)
         p.close()
 

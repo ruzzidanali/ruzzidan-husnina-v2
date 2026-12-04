@@ -191,7 +191,7 @@ a{color:inherit}
 #dua{padding:44px 14px 40px;text-align:center}
 #dua p{font-style:italic;font-size:clamp(10.5px,3.2vw,14.5px);line-height:1.7;margin:22px auto 0;color:#eee8dc;text-align:center}
 .dua-text span{display:block;white-space:nowrap}
-#dua-frame .ph{background-position:50% 62%}
+#dua-frame .ph{background-position:50% 40%}
 /* lace frame art comes on a black background: screen-blend makes the black vanish and keeps the lace see-through */
 #dua-frame .frame-art{mix-blend-mode:screen}
 /* no stacking context on the frame itself, so the screen blend reaches the lilies behind it */
@@ -273,7 +273,7 @@ a{color:inherit}
 .wishes-wrap{flex:1;display:flex;flex-direction:column;padding:clamp(6px,1.8vh,16px) 10px clamp(16px,3vh,30px);text-align:center}
 #w-count{font:500 13px/1 var(--caps);letter-spacing:.14em;text-transform:uppercase;color:#d9d2c5;margin-bottom:10px}
 #w-count:not(:empty)::before,#w-count:not(:empty)::after{content:"\2014";margin:0 .6em;color:#8f877b}
-#w-stage{flex:1;display:grid;align-items:center;padding:8px 0}
+#w-stage{flex:1;display:grid;align-items:start;padding:calc(9vh - 6px) 0 8px}   /* note starts ~9% of the screen below the arrows */
 #w-stage>.note{grid-area:1/1}
 .wish.note{--tilt:1;border:44px solid transparent;border-image:url(assets/lace-note.webp) 118 fill round;background:#efe9de;background-clip:padding-box;
   padding:0 6px;text-align:center;cursor:pointer;filter:drop-shadow(0 14px 22px rgba(0,0,0,.45));
