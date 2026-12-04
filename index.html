@@ -149,6 +149,28 @@ a{color:inherit}
 .wa svg{width:15px;height:15px}
 #to-top{display:inline-block;margin-top:30px;font:600 12px/1 var(--caps);letter-spacing:.1em;text-decoration:underline;text-transform:uppercase}
 
+/* RSVP view */
+#rsvp{background:var(--paper);min-height:100svh}
+.rsvp-wrap{padding:34px 28px 30px;text-align:center}
+.rsvp-wrap .h-script{font-size:60px;margin-bottom:4px}
+.hearts{width:120px;height:80px;margin:0 auto 18px;stroke:var(--ink);fill:none;stroke-width:1.6}
+.hearts text{font:500 15px var(--serif);fill:var(--ink);stroke:none}
+.rsvp-wrap .lede{color:var(--ink)}
+#deadline-line{font:600 13px/1.4 var(--serif);margin:10px 0 24px}
+#rsvp-form{text-align:left;margin-top:8px}
+#rsvp-form label,.q{display:block;font:600 12px/1.3 var(--serif);margin:18px 0 7px}
+#rsvp-form input,#rsvp-form textarea{width:100%;padding:9px 11px;border:1px solid #c9c1b4;border-radius:5px;background:#fff;font:15px var(--serif);color:var(--ink)}
+#rsvp-form textarea{min-height:84px;resize:vertical}
+#rsvp-form input:focus,#rsvp-form textarea:focus{outline:2px solid #a89c8b;outline-offset:1px}
+.choice{display:block;width:100%;text-align:left;padding:11px 12px;border-radius:5px;background:#e4ded4;font-size:13px;margin-bottom:8px}
+.choice.on{background:var(--taupe);color:#fff;font-weight:600}
+#r-send{display:block;width:100%;margin-top:22px;padding:9px;border-radius:999px;background:var(--taupe);color:#fff;font:600 13px var(--caps);letter-spacing:.14em;text-transform:uppercase}
+#r-send:disabled{opacity:.6}
+#r-status{min-height:20px;margin-top:10px;font-size:13px;color:#9a2f2a;text-align:center}
+#rsvp-thanks,#rsvp-closed{margin-top:18px}
+#rsvp-thanks .script{font-size:44px}
+#back-home{display:inline-block;margin-top:34px;font:600 12px/1 var(--caps);letter-spacing:.1em;text-decoration:underline;text-transform:uppercase}
+
 @media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
 </style>
 </head>
@@ -247,7 +269,46 @@ a{color:inherit}
 </main>
 
 <section id="rsvp" class="view">
-  <!-- RSVP -->
+  <div class="rsvp-wrap">
+    <h2 class="h-script script">Rsvp</h2>
+    <svg class="hearts" viewBox="0 0 120 80" aria-hidden="true">
+      <path d="M38 70C16 54 6 42 6 30 6 21 13 14 22 14c7 0 12 4 16 9 4-5 9-9 16-9 9 0 16 7 16 16 0 12-10 24-32 40z" transform="rotate(-10 38 40)"/>
+      <path d="M82 66C60 50 50 38 50 26 50 17 57 10 66 10c7 0 12 4 16 9 4-5 9-9 16-9 9 0 16 7 16 16 0 12-10 24-32 40z" transform="rotate(10 82 36)"/>
+      <path d="M40 8c6-8 18-6 20 2M80 4c-6-6-16-2-18 6"/>
+      <text x="31" y="48">R</text><text x="78" y="44">H</text>
+    </svg>
+    <p class="lede">We would love for you to be part of our celebration. Please fill in the form below to let us know if you can make it.</p>
+    <p id="deadline-line" hidden></p>
+
+    <form id="rsvp-form" novalidate>
+      <label for="r-name">Your name</label>
+      <input id="r-name" autocomplete="name" maxlength="80">
+      <label for="r-phone">Your phone number</label>
+      <input id="r-phone" type="tel" inputmode="tel" autocomplete="tel" placeholder="012-345 6789">
+      <p class="q">Will you be attending our wedding?</p>
+      <button type="button" class="choice" data-att="hadir">Definitely, yes!</button>
+      <button type="button" class="choice" data-att="tidak_hadir">Sorry, can't make it</button>
+      <div id="pax-row" hidden>
+        <label for="r-pax">How many guests will be attending, including you?</label>
+        <input id="r-pax" type="number" inputmode="numeric" min="1" max="10" value="1">
+      </div>
+      <label for="r-wish">Wishes &amp; Du'a</label>
+      <textarea id="r-wish" maxlength="500"></textarea>
+      <button id="r-send" type="submit">RSVP</button>
+      <p id="r-status" role="status" aria-live="polite"></p>
+    </form>
+
+    <div id="rsvp-thanks" hidden>
+      <p class="script">Thank you!</p>
+      <p class="lede">Your RSVP has been received. We can't wait to celebrate with you.</p>
+      <p class="lede" id="wish-fail" hidden>Your wish couldn't be sent, but your RSVP is saved.</p>
+    </div>
+    <div id="rsvp-closed" hidden>
+      <p class="lede">RSVPs are now closed. Please contact us if you have any questions.</p>
+    </div>
+
+    <a href="#" id="back-home">Back to home</a>
+  </div>
 </section>
 
 <audio id="song" src="assets/song.mp3" preload="metadata" loop></audio>
@@ -437,6 +498,38 @@ tick(); setInterval(tick, 1000);
 
 $('#kindly .heart').addEventListener('click', () => showView('rsvp'));
 $('#to-top').addEventListener('click', e => { e.preventDefault(); window.scrollTo({ top: 0, behavior: reduced ? 'auto' : 'smooth' }); });
+
+
+// RSVP
+let attendance = '';
+document.querySelectorAll('.choice').forEach(b => b.addEventListener('click', () => {
+  attendance = b.dataset.att;
+  document.querySelectorAll('.choice').forEach(x => x.classList.toggle('on', x === b));
+  $('#pax-row').hidden = attendance !== 'hadir';
+}));
+if (CONFIG.rsvpDeadline) { $('#deadline-line').textContent = 'PLEASE RSVP BEFORE ' + formatDeadline(CONFIG.rsvpDeadline); $('#deadline-line').hidden = false; }
+if (!rsvpOpen(new Date(), CONFIG.rsvpDeadline)) { $('#rsvp-form').hidden = true; $('#deadline-line').hidden = true; $('#rsvp-closed').hidden = false; }
+let sending = false;
+$('#rsvp-form').addEventListener('submit', async e => {
+  e.preventDefault();
+  if (sending) return;
+  sending = true; $('#r-send').disabled = true; $('#r-send').textContent = 'Sending…'; $('#r-status').textContent = '';
+  try {
+    const r = await submitRsvp({
+      name: $('#r-name').value, phone: $('#r-phone').value, attendance,
+      pax: attendance === 'hadir' ? $('#r-pax').value : undefined, wish: $('#r-wish').value
+    });
+    if (r.rsvp === 'ok') {
+      $('#rsvp-form').hidden = true; $('#deadline-line').hidden = true;
+      $('#wish-fail').hidden = r.wish !== 'fail'; $('#rsvp-thanks').hidden = false;
+    } else {
+      $('#r-status').textContent = r.rsvp === 'invalid' ? r.error : "Couldn't send. Please check your connection and try again.";
+    }
+  } finally {
+    sending = false; $('#r-send').disabled = false; $('#r-send').textContent = 'RSVP';
+  }
+});
+$('#back-home').addEventListener('click', e => { e.preventDefault(); showView('invite'); });
 
 // reveal on scroll
 if (reduced || !('IntersectionObserver' in window)) document.querySelectorAll('.reveal').forEach(e => e.classList.add('in'));

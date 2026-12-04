@@ -130,6 +130,88 @@ def back_to_top(b):
     assert p.pg.evaluate("scrollY") < 50
     p.close()
 
+# ---------- Task 4: RSVP view ----------
+def rsvp_page(b, **kw):
+    p = Page(b, **kw); p.pg.click('#menu a[data-view="rsvp"]'); p.pg.wait_for_timeout(150); return p
+
+def fill(p, att='hadir', pax=None, wish='Congratulations!'):
+    p.pg.fill('#r-name', 'Ali'); p.pg.fill('#r-phone', '012-345 6789')
+    p.pg.click(f'button[data-att="{att}"]')
+    if pax is not None: p.pg.fill('#r-pax', str(pax))
+    p.pg.fill('#r-wish', wish)
+
+@case
+def rsvp_happy(b):
+    p = rsvp_page(b)
+    assert not p.visible('#pax-row'), 'pax hidden before choosing yes'
+    fill(p, pax=2); p.shot('2-rsvp-filled')
+    p.pg.click('#r-send'); p.pg.wait_for_selector('#rsvp-thanks', state='visible')
+    assert p.posted == [('rsvps', {'name': 'Ali', 'phone': '0123456789', 'attendance': 'hadir', 'pax': 2}),
+                        ('wishes', {'name': 'Ali', 'message': 'Congratulations!'})], p.posted
+    assert not p.visible('#rsvp-form')
+    p.shot('3-rsvp-thanks'); p.close()
+
+@case
+def rsvp_double_tap(b):
+    p = rsvp_page(b, mode='slow'); fill(p, wish='')
+    p.pg.dblclick('#r-send'); p.pg.wait_for_selector('#rsvp-thanks', state='visible')
+    assert [t for t, _ in p.posted] == ['rsvps'], p.posted
+    p.close()
+
+def failing(b, mode):
+    p = rsvp_page(b, mode=mode); fill(p, wish='')
+    p.pg.click('#r-send'); p.pg.wait_for_timeout(600)
+    assert 'try again' in p.pg.inner_text('#r-status').lower(), p.pg.inner_text('#r-status')
+    assert p.pg.input_value('#r-name') == 'Ali'
+    assert not p.visible('#rsvp-thanks')
+    assert p.pg.is_enabled('#r-send')
+    p.mode = 'ok'; p.pg.click('#r-send'); p.pg.wait_for_selector('#rsvp-thanks', state='visible')
+    p.close()
+
+@case
+def rsvp_server_error(b): failing(b, '500')
+
+@case
+def rsvp_offline(b): failing(b, 'abort')
+
+@case
+def rsvp_declined(b):
+    p = rsvp_page(b); fill(p, att='hadir', pax=4, wish='')
+    p.pg.click('button[data-att="tidak_hadir"]')
+    assert not p.visible('#pax-row')
+    p.pg.click('#r-send'); p.pg.wait_for_selector('#rsvp-thanks', state='visible')
+    assert p.posted[0][1]['pax'] == 1 and p.posted[0][1]['attendance'] == 'tidak_hadir', p.posted
+    p.close()
+
+@case
+def rsvp_invalid_shows_error(b):
+    p = rsvp_page(b); p.pg.click('#r-send'); p.pg.wait_for_timeout(200)
+    assert 'name' in p.pg.inner_text('#r-status').lower()
+    assert p.posted == []
+    p.close()
+
+@case
+def rsvp_closed_after_deadline(b):
+    p = rsvp_page(b, init_script="window.__RSVP_DEADLINE__ = new Date(Date.now() - 2*864e5).toISOString().slice(0,10)")
+    assert p.visible('#rsvp-closed') and not p.visible('#rsvp-form')
+    p.shot('4-rsvp-closed'); p.close()
+
+@case
+def rsvp_deadline_line(b):
+    p = rsvp_page(b)
+    assert not p.visible('#deadline-line'), 'no deadline set: line hidden'
+    p.close()
+    p = rsvp_page(b, init_script="window.__RSVP_DEADLINE__ = '2027-06-01'")
+    assert p.pg.inner_text('#deadline-line') == 'PLEASE RSVP BEFORE 1ST JUNE 2027', p.pg.inner_text('#deadline-line')
+    assert p.visible('#rsvp-form')
+    p.close()
+
+@case
+def rsvp_back_home(b):
+    p = rsvp_page(b); p.pg.click('#back-home'); p.pg.wait_for_timeout(150)
+    assert p.active() == ['invite'], p.active()
+    p.close()
+
 if __name__ == '__main__':
     failed = 0
     with sync_playwright() as pw:
