@@ -145,7 +145,7 @@ def fill(p, att='hadir', pax=None, wish='Congratulations!'):
 @case
 def rsvp_happy(b):
     p = rsvp_page(b)
-    assert not p.visible('#pax-row'), 'pax hidden before choosing yes'
+    assert p.visible('#pax-row'), 'guest count is always shown, like the video'
     fill(p, pax=2); p.shot('2-rsvp-filled')
     p.pg.click('#r-send'); p.pg.wait_for_selector('#rsvp-thanks', state='visible')
     assert p.posted == [('rsvps', {'name': 'Ali', 'phone': '0123456789', 'attendance': 'hadir', 'pax': 2}),
@@ -180,7 +180,6 @@ def rsvp_offline(b): failing(b, 'abort')
 def rsvp_declined(b):
     p = rsvp_page(b); fill(p, att='hadir', pax=4, wish='')
     p.pg.click('button[data-att="tidak_hadir"]')
-    assert not p.visible('#pax-row')
     p.pg.click('#r-send'); p.pg.wait_for_selector('#rsvp-thanks', state='visible')
     assert p.posted[0][1]['pax'] == 1 and p.posted[0][1]['attendance'] == 'tidak_hadir', p.posted
     p.close()
@@ -594,12 +593,24 @@ def rsvp_page_heading_lockets_message_deadline(b):
           const lh = parseFloat(getComputedStyle(m).lineHeight);
           return { font: getComputedStyle(h).fontFamily, lines: Math.round(m.getBoundingClientRect().height / lh),
             deadline: d.innerText.split(String.fromCharCode(10)).join(''), sup: !!d.querySelector('sup'), visible: d.offsetParent !== null,
-            lockets: lk && lk.dataset.art, blend: lk && getComputedStyle(lk).mixBlendMode }; })()''')
+            lockets: lk && lk.dataset.art, blend: lk && getComputedStyle(lk).mixBlendMode, art: lk.classList.contains('has-art'), lr: lk.offsetWidth / lk.offsetHeight }; })()''')
         assert r['font'].startswith('"Pinyon Script"'), (w, r)
         assert r['lines'] == 2, (w, r)
         assert r['visible'] and r['deadline'] == 'PLEASE RSVP BEFORE 3RD JULY 2027' and r['sup'], (w, r)
         assert r['lockets'] == 'lockets' and r['blend'] == 'multiply', (w, r)
+        assert r['art'] and abs(r['lr'] - 370 / 440) < 0.05, (w, r)
         ctx.close()
+
+@case
+def rsvp_guest_count_and_lockets(b):
+    p = rsvp_page(b); p.pg.wait_for_timeout(300)
+    assert p.visible('#r-pax') and p.pg.get_attribute('#r-pax', 'type') == 'number'
+    assert p.pg.inner_text('label[for="r-pax"]') == 'How many guests will be attending including you?'
+    order = p.pg.evaluate("[...document.querySelectorAll('#rsvp-form label, #rsvp-form .q')].map(e => e.textContent.trim())")
+    assert order.index('Will you be attending our wedding?') < order.index('How many guests will be attending including you?') < order.index("Wishes & Du'a"), order
+    assert p.pg.evaluate("document.querySelector('#rsvp .lockets').classList.contains('has-art')")
+    p.shot('11-rsvp-top')
+    p.close()
 
 if __name__ == '__main__':
     failed = 0
