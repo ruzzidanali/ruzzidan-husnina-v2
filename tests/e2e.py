@@ -254,7 +254,7 @@ def monogram_uses_couple_logo(b):
 def fonts_load_from_jsdelivr(b):
     p = Page(b)
     hrefs = p.pg.evaluate("[...document.querySelectorAll('link[rel=stylesheet]')].map(l => l.href)")
-    assert any('cdn.jsdelivr.net/npm/@fontsource/great-vibes' in h for h in hrefs), hrefs
+    assert any('cdn.jsdelivr.net/npm/@fontsource/pinyon-script' in h for h in hrefs), hrefs
     assert not any('fonts.googleapis.com' in h for h in hrefs), hrefs
     p.close()
 
@@ -286,12 +286,16 @@ def caption_inside_envelope_without_aspect_ratio(b):
     p.close()
 
 @case
-def couple_names_use_great_vibes(b):
+def cover_names_pairing_a(b):
     p = Page(b)
-    fam = p.pg.evaluate("getComputedStyle(document.querySelector('.names-big')).fontFamily")
-    assert fam.startswith('"Great Vibes"'), fam
+    r = p.pg.evaluate('''(() => { const [l1, l2] = document.querySelectorAll('.names-big > span');
+      const amp = l2.querySelector('.amp'), f = e => getComputedStyle(e).fontFamily;
+      return { t1: l1.textContent.trim(), t2: l2.textContent.trim(), f1: f(l1), f2: f(l2), famp: amp && f(amp) }; })()''')
+    assert r['t1'] == 'Husnina' and r['t2'] == '& Ruzzidan', r
+    assert r['f1'].startswith('"Pinyon Script"') and r['famp'].startswith('"Pinyon Script"'), r
+    assert r['f2'].startswith('"Bodoni Moda"'), r
     hrefs = p.pg.evaluate("[...document.querySelectorAll('link[rel=stylesheet]')].map(l => l.href)")
-    assert any('@fontsource/great-vibes' in h for h in hrefs), hrefs
+    assert any('@fontsource/pinyon-script' in h for h in hrefs) and any('@fontsource/bodoni-moda' in h for h in hrefs), hrefs
     p.close()
 
 if __name__ == '__main__':
