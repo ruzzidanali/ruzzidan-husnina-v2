@@ -557,6 +557,33 @@ def dua_centred_two_lines_then_aamiin(b):
         assert r['photo'], (w, r)
         ctx.close()
 
+@case
+def dua_photo_in_lace_frame(b):
+    p = Page(b); p.pg.goto(URL + '#invite'); p.pg.wait_for_timeout(300)
+    p.pg.evaluate("document.getElementById('dua').scrollIntoView()"); p.pg.wait_for_timeout(1400)
+    r = p.pg.evaluate('''(() => { const f = document.getElementById('dua-frame'), ph = f.querySelector('.ph'), a = f.querySelector('.frame-art'), fr = f.getBoundingClientRect(), pr = ph.getBoundingClientRect();
+      return { art: f.classList.contains('has-art'), blend: getComputedStyle(a).mixBlendMode, ratio: fr.width / fr.height,
+        l: (pr.left - fr.left) / fr.width, r: (fr.right - pr.right) / fr.width, t: (pr.top - fr.top) / fr.height, b: (fr.bottom - pr.bottom) / fr.height }; })()''')
+    assert r['art'] and r['blend'] == 'screen' and abs(r['ratio'] - 0.772) < 0.01, r
+    # photo edges tuck just under the lace (opening: 20.2 / 21.1 / 18.2 / 20.3 %)
+    assert 19.0 <= r['l'] * 100 <= 20.2 and 20.0 <= r['r'] * 100 <= 21.1 and 17.0 <= r['t'] * 100 <= 18.2 and 19.2 <= r['b'] * 100 <= 20.3, r
+    # the frame picture's black corners must vanish into the lilies, not leave a dark box
+    import io
+    from PIL import Image
+    box = p.pg.locator('#dua-frame').bounding_box()
+    dpr = p.pg.evaluate("devicePixelRatio")
+    pts = [(int((box['x'] + box['width'] * fx) * dpr), int((box['y'] + box['height'] * fy) * dpr)) for fx in (0.004, 0.996) for fy in [i / 40 for i in range(4, 37)]]
+    shot = lambda: Image.open(io.BytesIO(p.pg.screenshot())).convert('RGB')
+    a = shot()
+    p.pg.evaluate("document.querySelector('#dua-frame .frame-art').style.visibility = 'hidden'")
+    c = shot()
+    p.pg.evaluate("document.querySelector('#dua-frame .frame-art').style.visibility = ''")
+    # where the lace is absent the frame must change nothing, so the pixel can only get lighter (lace) or stay; never darker
+    darker = [(pt, a.getpixel(pt), c.getpixel(pt)) for pt in pts if sum(c.getpixel(pt)) - sum(a.getpixel(pt)) > 12]
+    assert not darker, darker[:3]
+    p.pg.locator('#dua').screenshot(path=OUT + '/10-dua.png')
+    p.close()
+
 if __name__ == '__main__':
     failed = 0
     with sync_playwright() as pw:

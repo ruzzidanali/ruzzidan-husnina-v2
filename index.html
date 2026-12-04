@@ -194,8 +194,10 @@ a{color:inherit}
 #dua-frame .ph{background-position:50% 62%}
 /* lace frame art comes on a black background: screen-blend makes the black vanish and keeps the lace see-through */
 #dua-frame .frame-art{mix-blend-mode:screen}
-#dua-frame.has-art{width:min(62vw,250px);aspect-ratio:4/5}
-#dua-frame.has-art .ph{inset:18% 19%;border-radius:2px}
+/* no stacking context on the frame itself, so the screen blend reaches the lilies behind it */
+.lily>#dua-frame{z-index:auto}
+#dua-frame.has-art{width:min(66vw,270px);aspect-ratio:1077/1395}
+#dua-frame.has-art .ph{inset:17.4% 20.3% 19.5% 19.4%;border-radius:2px}
 
 /* contact */
 .monogram{width:150px;margin:0 auto 14px;color:var(--ink)}
