@@ -540,6 +540,23 @@ def timeline_icons_take_art(b):
     p.pg.locator('#timeline').screenshot(path=OUT + '/9-timeline.png')
     p.close()
 
+@case
+def dua_centred_two_lines_then_aamiin(b):
+    for w, h in [(320, 568), (360, 740), (390, 844), (430, 932), (480, 820)]:
+        ctx = b.new_context(viewport={'width': w, 'height': h}); pg = ctx.new_page()
+        pg.goto(URL + '#invite'); pg.wait_for_timeout(400)
+        pg.evaluate("document.getElementById('dua').scrollIntoView()"); pg.wait_for_timeout(700)
+        r = pg.evaluate('''(() => { const p = document.querySelector('#dua .dua-text'), sec = document.getElementById('dua').getBoundingClientRect();
+          if (!p) return null; const rects = [], range = document.createRange(); range.selectNodeContents(p);
+          for (const r of range.getClientRects()) { const y = Math.round(r.top); if (!rects.some(t => Math.abs(t.y - y) < 4)) rects.push({ y, l: r.left, r: r.right }); else { const t = rects.find(t => Math.abs(t.y - y) < 4); t.l = Math.min(t.l, r.left); t.r = Math.max(t.r, r.right); } }
+          const a = document.querySelector('#dua .aamiin'); const ar = a.getBoundingClientRect(), mid = sec.left + sec.width / 2;
+          return { lines: rects.length, align: getComputedStyle(p).textAlign, aamiin: a.textContent.trim(), aOff: ar.left + ar.width / 2 - mid,
+            within: rects.every(t => t.l >= sec.left && t.r <= sec.right), photo: document.querySelector('#dua .ph').classList.contains('has-art') }; })()''')
+        assert r, 'missing .dua-text'
+        assert r['align'] == 'center' and r['lines'] == 3 and r['aamiin'] == 'Aamiin' and abs(r['aOff']) < 2 and r['within'], (w, r)
+        assert r['photo'], (w, r)
+        ctx.close()
+
 if __name__ == '__main__':
     failed = 0
     with sync_playwright() as pw:

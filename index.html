@@ -188,8 +188,14 @@ a{color:inherit}
 .tl figcaption{font-style:italic;font-size:clamp(10px,2.85vw,12px);line-height:1.3;white-space:nowrap;letter-spacing:-.01em}
 
 /* du'a */
-#dua{padding:44px 26px 40px}
-#dua p{font-style:italic;font-size:14px;line-height:1.7;max-width:320px;margin:22px auto 0;color:#eee8dc}
+#dua{padding:44px 14px 40px;text-align:center}
+#dua p{font-style:italic;font-size:clamp(10.5px,3.2vw,14.5px);line-height:1.7;margin:22px auto 0;color:#eee8dc;text-align:center}
+.dua-text span{display:block;white-space:nowrap}
+#dua-frame .ph{background-position:50% 62%}
+/* lace frame art comes on a black background: screen-blend makes the black vanish and keeps the lace see-through */
+#dua-frame .frame-art{mix-blend-mode:screen}
+#dua-frame.has-art{width:min(62vw,250px);aspect-ratio:4/5}
+#dua-frame.has-art .ph{inset:18% 19%;border-radius:2px}
 
 /* contact */
 .monogram{width:150px;margin:0 auto 14px;color:var(--ink)}
@@ -344,7 +350,7 @@ a{color:inherit}
 
   <section id="dua" class="lily" data-art="lily-bg">
     <div class="frame frame-lace reveal" id="dua-frame"><div class="ph" data-art="photo-dua"></div><div class="frame-art" data-art="frame-lace" data-art-host="dua-frame"></div></div>
-    <p class="reveal">May Allah SWT bless our marriage with Love, Mercy, Patience, and Barakah and make it a means to Jannah. Aamiin</p>
+    <p class="reveal dua-text"><span class="l">May Allah SWT bless our marriage with Love, Mercy, Patience,</span> <span class="l">and Barakah and make it a means to Jannah.</span> <span class="aamiin">Aamiin</span></p>
   </section>
 
   <section id="contact" class="sec paper">

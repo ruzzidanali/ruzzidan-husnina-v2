@@ -15,7 +15,7 @@ In ChatGPT, add "on a transparent background, PNG" to the prompt, or remove the 
 | `envelope.png` | 1200 x 800, transparent | the envelope on the cover |
 | `lace-card.png` | 1200 x 1200, transparent | the lace napkin on the opening screen (the page writes "Nina & Idan" on it) |
 | `frame-silver.png` | 1300 x 1000, transparent centre | oval frame around the story photo (your photo shows through the opening) |
-| `frame-lace.png` | 1000 x 1000, transparent centre | square lace frame around the du'a photo |
+| `frame-lace.png` | 1024 x 1280, on pure black | lace frame around the du'a photo (black background on purpose: the page blends the black away) |
 | `heart-card.png` | 1000 x 900, transparent | the red heart in the Kindly RSVP section (the page writes "Kindly Rsvp / Click here" on it) |
 | `kindly-envelope.png` | 1200 x 1000, transparent | the open envelope in the Kindly RSVP section (split into `kindly-env-back` and `kindly-env-front` so the heart and polaroid sit inside; the plain paper under the lace was lengthened to fit the logo) |
 | `polaroid.png` | 800 x 1000, transparent window | the polaroid frame around your RSVP photo |
@@ -42,7 +42,9 @@ The page writes "Nina & Idan" on the napkin and lets the lily show through its s
 > Photorealistic product photo of an ornate antique silver baroque picture frame, horizontal oval, seen perfectly straight on. Heavy cast silver with deep scrolls, acanthus leaves, small flowers and a beaded inner rim, polished highlights and darker tarnish in the recesses, like a Victorian mirror frame. The frame is a thick band about one tenth of the width all round, and the oval opening takes up most of the inside. The opening is completely empty and transparent, with no glass, photo, mirror or background inside it. Soft studio light from the upper left, no shadow on the background. Transparent background, PNG, landscape 4:3, 1300 x 1000.
 
 **frame-lace**
-> A square cream lace frame with scalloped floral lace border, like a vintage doily with a square opening, seen straight on, the centre completely empty and transparent, on a transparent background.
+> Photorealistic top-down photo of an ornate antique ivory lace photo frame lying flat, portrait 4:5. The outer edge is a wavy, scalloped Victorian outline with rounded lobes and soft curved corners, like a vintage lace doily cut into a frame shape. The lace band is wide and filled with a floral pattern of roses, leaves and small flowers in fine ivory-white thread, delicate and slightly see-through. In the centre is a plain tall rectangular opening, about 60% of the width and 64% of the height, completely empty and pure black. The whole frame lies on a solid pure black background (#000000), with nothing else in the image. Soft even light, no shadow, no text, no photo inside. 1024 x 1280.
+
+The black background and black opening are deliberate: the page blends the black away, so the lace stays see-through over the lilies like in the video, and your photo shows through the opening.
 
 **heart-card**
 > Photorealistic photo of a single heart-shaped card cut from thick deep burgundy-red cotton paper, the colour of dried roses (#8c3b38), with a soft matte texture and slightly rounded, clean edges. Seen perfectly straight on, flat, upright, symmetrical, plain with nothing printed on it. Soft even light, no shadow. No text, no lace, no decoration. Transparent background, PNG, 1000 x 900.
