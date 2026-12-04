@@ -46,3 +46,25 @@ Live updates, likes or replies, editing or deleting from the page, a wish form o
 
 ## Before launch (unchanged)
 Delete the test rows from `wishes` (and `rsvps`) in Supabase, or untick `approved` on the test wishes.
+
+## Change 2026-12-05: napkin cards (Ruzzidan: "based on you", Claude's pick B)
+- Each wish sits on the opening screen's lace napkin instead of a box. The napkin is 9-sliced (`border-image … fill round`): corners kept, lace edges repeat, centre tulle fills the inside, so it fits any width or wish length.
+- Approaches seen in a throwaway mock-up: A napkins on the cream page (lace turns grey and flat), **B napkins on a dark page (chosen)**.
+- The Wishes page turns dark: the lily band at the top, near-black below, and light text for the count, status and buttons. Wish text stays dark ink on the napkin.
+- Uses the napkin as Ruzzidan sent it (full strength, not the see-through opening version), saved as `assets/napkin-card.webp`.
+
+## Revision 2026-12-05: flying lace notes (approved by Ruzzidan)
+Replaces the scrolling card list and "Show more".
+- **Background:** the whole Wishes page sits on the dark lily background (`lily-bg`). The heading, subline and count float over it.
+- **One wish at a time:** each wish shows as a lace napkin note. The napkin is drawn as a 9-slice `border-image`, with its own tulle filling the centre, so it fits any width or height.
+- **Movement:**
+  - Arrive: the note drifts in from below with a slight tilt.
+  - Rest: it floats, bobbing and swaying gently.
+  - Leave: after **6 s** it lifts away to the upper side and fades as the next note arrives. The tilt alternates left and right.
+- **Controls:**
+  - ‹ › arrows go back and forward. A "3 / 48" position sits between them.
+  - Tapping the note pauses it, and tapping again resumes. The notes also pause while the note is pressed, while the page is hidden, and when Wishes isn't the open page.
+- **Order:** the notes loop back to the newest after the last wish. The next batch of 20 loads when the notes reach the end of the current one (keyset paging, unchanged).
+- **Reduced motion:** a plain cross-fade, with no flying.
+- **Height:** the note area keeps a steady minimum height, and a long wish makes the note taller.
+- **Unchanged:** loading, empty and error messages, "Leave your wish", text-only rendering, Kuala Lumpur dates.

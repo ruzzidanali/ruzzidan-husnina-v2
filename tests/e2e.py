@@ -12,15 +12,18 @@ def case(fn): CASES.append(fn); return fn
 
 class Page:
     """One fresh mobile page with Supabase mocked. mode: ok | 500 | abort | slow"""
-    def __init__(self, browser, init_script=None, mode='ok', wishes=None, wishes_mode='ok', width=390):
-        self.wishes = list(wishes or []); self.wishes_mode = wishes_mode; self.wish_gets = 0
-        self.ctx = browser.new_context(viewport={'width': width, 'height': 844}, device_scale_factor=2, is_mobile=True, has_touch=True)
+    def __init__(self, browser, init_script=None, mode='ok', wishes=None, wishes_mode='ok', width=390, clock=False, reduced=False, height=844, wish_delay=0):
+        self.wishes = list(wishes or []); self.wishes_mode = wishes_mode; self.wish_gets = 0; self.wish_delay = wish_delay
+        self.ctx = browser.new_context(viewport={'width': width, 'height': height}, device_scale_factor=2, is_mobile=True, has_touch=True,
+                                       reduced_motion='reduce' if reduced else 'no-preference')
         if init_script: self.ctx.add_init_script(init_script)
         self.pg = self.ctx.new_page(); self.errors = []; self.posted = []; self.mode = mode
         self.pg.set_default_timeout(4000)
         self.pg.on('pageerror', lambda e: self.errors.append(str(e)))
         self.pg.route('**/*', self._route)
+        if clock: self.pg.clock.install()
         self.pg.goto(URL); self.pg.wait_for_timeout(300)
+        if clock: self.pg.clock.pause_at(self.pg.evaluate('Date.now()') + 10)   # time only moves when a test ticks it
     def _route(self, route):
         u = route.request.url
         if 'fonts.g' in u or 'jsdelivr' in u: return route.abort()
@@ -28,6 +31,7 @@ class Page:
         r = route.request
         if r.method == 'GET' and '/rest/v1/wishes' in u:
             self.wish_gets += 1
+            if self.wish_delay and self.wish_gets > 1: time.sleep(self.wish_delay)
             if self.wishes_mode != 'ok': return route.fulfill(status=500, body='')
             from urllib.parse import urlparse, parse_qs
             q = parse_qs(urlparse(u).query); off = int(q.get('offset', ['0'])[0]); lim = int(q.get('limit', ['20'])[0])
@@ -635,86 +639,230 @@ def make_wishes(n):
 def wishes_page(b, **kw):
     p = Page(b, **kw); p.pg.click('#menu a[data-view="wishes"]'); p.pg.wait_for_timeout(400); return p
 
+CUR = '#w-stage .note:not(.leave)'
+def cur(p, part='.wish-msg'): return p.pg.text_content(f'{CUR} {part}')
+def tick(p, ms): p.pg.clock.run_for(ms); p.pg.wait_for_timeout(120)
+
 @case
 def wishes_menu_and_count(b):
     p = Page(b, wishes=make_wishes(48), width=320)
     labels = p.pg.evaluate("[...document.querySelectorAll('#menu a')].map(a => a.textContent)")
     assert labels == ['Husnina & Ruzzidan', 'Invitation', 'RSVP', 'Wishes'], labels
-    for v in ['cover', 'invite', 'rsvp', 'wishes']:   # the current link is bold, so check each
-        p.pg.evaluate(f"showView('{v}', false)"); p.pg.wait_for_timeout(100)
+    for v in ['cover', 'invite', 'rsvp', 'wishes']:
+        p.pg.evaluate(f"showView('{v}', false)"); p.pg.wait_for_timeout(150)
         left = p.pg.evaluate("Math.round(document.querySelector('#menu a').getBoundingClientRect().left)")
         right = p.pg.evaluate("Math.round(document.querySelector('#menu a:last-child').getBoundingClientRect().right)")
         assert left >= 0 and right <= 320, (v, left, right)
     p.pg.evaluate("showView('cover', false)")
-    p.pg.click('#menu a[data-view="wishes"]'); p.pg.wait_for_timeout(400)
+    p.pg.click('#menu a[data-view="wishes"]'); p.pg.wait_for_timeout(500)
     assert p.active() == ['wishes'], p.active()
     assert p.pg.text_content('#w-count') == '48 wishes', p.pg.text_content('#w-count')
-    cards = p.pg.locator('#w-list .wish')
-    assert cards.count() == 20, cards.count()
-    assert p.pg.inner_text('#w-list .wish:first-child .wish-msg') == 'Wish number 0'
-    assert p.pg.inner_text('#w-list .wish:first-child .wish-name') == 'Guest 0'
-    assert p.pg.inner_text('#w-list .wish:first-child .wish-date') == '29 DEC 2026'
-    assert p.visible('#w-more')
-    p.shot('12-wishes')
+    assert p.pg.locator('#w-stage .note').count() == 1
+    assert cur(p) == 'Wish number 0' and cur(p, '.wish-name') == 'Guest 0' and cur(p, '.wish-date') == '29 DEC 2026'
+    assert p.pg.text_content('#w-pos') == '1 / 48'
+    assert p.pg.locator('#w-list, #w-more').count() == 0, 'list and Show more are gone'
+    p.pg.wait_for_timeout(900); p.shot('12-wishes')
     p.close()
 
 @case
-def wishes_paging(b):
-    p = wishes_page(b, wishes=make_wishes(48))
-    p.pg.click('#w-more'); p.pg.wait_for_timeout(300); p.pg.click('#w-more'); p.pg.wait_for_timeout(300)
-    assert p.pg.locator('#w-list .wish').count() == 48
-    assert not p.visible('#w-more'), 'no more to show'
+def notes_advance_every_6s(b):
+    p = wishes_page(b, wishes=make_wishes(48), clock=True)
+    tick(p, 5800); assert cur(p) == 'Wish number 0', 'not yet'
+    tick(p, 400); assert cur(p) == 'Wish number 1' and p.pg.text_content('#w-pos') == '2 / 48', cur(p)
+    tick(p, 6000); assert cur(p) == 'Wish number 2'
     p.close()
-    p = wishes_page(b, wishes=make_wishes(12))
-    assert p.pg.locator('#w-list .wish').count() == 12 and not p.visible('#w-more')
-    assert p.pg.text_content('#w-count') == '12 wishes'
+
+@case
+def notes_arrows(b):
+    p = wishes_page(b, wishes=make_wishes(48), clock=True)
+    p.pg.click('#w-next'); tick(p, 1000); assert cur(p) == 'Wish number 1'
+    p.pg.click('#w-prev'); tick(p, 1000); p.pg.click('#w-prev'); tick(p, 1000)
+    assert cur(p) == 'Wish number 19' and p.pg.text_content('#w-pos') == '20 / 48', (cur(p), p.pg.text_content('#w-pos'))
     p.close()
-    p = wishes_page(b, wishes=make_wishes(1))
+
+@case
+def notes_fetch_next_batch(b):
+    p = wishes_page(b, wishes=make_wishes(48), clock=True)
+    for _ in range(19): p.pg.click('#w-next'); tick(p, 950)
+    assert p.pg.text_content('#w-pos') == '20 / 48'
+    p.pg.click('#w-next'); tick(p, 1000); p.pg.wait_for_timeout(300)
+    assert cur(p) == 'Wish number 20' and p.pg.text_content('#w-pos') == '21 / 48' and p.wish_gets == 2, (cur(p), p.wish_gets)
+    p.close()
+
+@case
+def notes_loop(b):
+    p = wishes_page(b, wishes=make_wishes(3), clock=True)
+    for _ in range(3): tick(p, 6000)
+    assert cur(p) == 'Wish number 0' and p.pg.text_content('#w-pos') == '1 / 3', cur(p)
+    p.close()
+
+@case
+def notes_pause_on_tap(b):
+    p = wishes_page(b, wishes=make_wishes(10), clock=True)
+    p.pg.locator(CUR).click(force=True); tick(p, 20000)      # force: a floating note never holds still
+    assert cur(p) == 'Wish number 0', 'paused note stays'
+    assert 'paused' in p.pg.get_attribute('#w-stage', 'class')
+    p.pg.locator(CUR).click(force=True); tick(p, 6100)
+    assert cur(p) == 'Wish number 1', 'resumes after a second tap'
+    p.close()
+
+@case
+def notes_stop_off_page(b):
+    p = wishes_page(b, wishes=make_wishes(48), clock=True)
+    gets = p.wish_gets
+    p.pg.click('#menu a[data-view="invite"]'); tick(p, 20000)
+    assert p.pg.evaluate("wIndex") == 0 and p.wish_gets == gets, (p.pg.evaluate("wIndex"), p.wish_gets)
+    p.pg.evaluate("Object.defineProperty(document, 'hidden', {configurable: true, get: () => true}); document.dispatchEvent(new Event('visibilitychange'))")
+    p.pg.click('#menu a[data-view="wishes"]'); p.pg.wait_for_timeout(300); tick(p, 20000)
+    assert p.pg.evaluate("wIndex") == 0, 'hidden tab does not advance'
+    p.close()
+
+@case
+def notes_rapid_next(b):
+    p = wishes_page(b, wishes=make_wishes(48), clock=True)
+    for _ in range(5): p.pg.click('#w-next')
+    tick(p, 1500)
+    assert p.pg.locator('#w-stage .note').count() == 1, p.pg.locator('#w-stage .note').count()
+    assert p.pg.text_content('#w-pos') == '6 / 48' and cur(p) == 'Wish number 5'
+    p.close()
+
+@case
+def notes_single_wish(b):
+    p = wishes_page(b, wishes=make_wishes(1), clock=True)
+    assert not p.visible('#w-prev') and not p.visible('#w-next')
+    tick(p, 13000)
+    assert p.pg.locator('#w-stage .note').count() == 1 and cur(p) == 'Wish number 0'
     assert p.pg.text_content('#w-count') == '1 wish'
     p.close()
 
 @case
-def wishes_new_wish_between_pages_no_duplicate(b):
-    p = wishes_page(b, wishes=make_wishes(48))
+def notes_long_wish_fits(b):
+    long = ('Semoga Allah memberkati perkahwinan kalian dengan kasih sayang, rahmat dan kesabaran. ' * 6)[:500]
+    for w, h in [(320, 568), (375, 667)]:
+        p = Page(b, wishes=[{'name': 'Mak Cik', 'message': long, 'created_at': '2026-12-05T02:00:00Z'}, {'name': 'B', 'message': 'short', 'created_at': '2026-12-04T02:00:00Z'}],
+                 width=w, height=h, clock=True)
+        p.pg.click('#menu a[data-view="wishes"]'); p.pg.wait_for_timeout(1300)
+        p.pg.evaluate(f"document.querySelector('{CUR}').scrollIntoView({{block: 'center'}})"); p.pg.wait_for_timeout(200)
+        r = p.pg.evaluate(f'''(() => {{ const n = document.querySelector('{CUR}'), m = n.querySelector('.wish-msg'), r = n.getBoundingClientRect();
+          return {{ top: r.top, bottom: r.bottom, left: r.left, right: r.right, vh: innerHeight, text: m.textContent.length }}; }})()''')
+        assert r['left'] >= 0 and r['right'] <= w and r['top'] >= 0 and r['bottom'] <= r['vh'] and r['text'] == 500, (w, h, r)
+        tick(p, 6100)
+        assert cur(p) == long, 'a long du\'a stays longer than 6 s'
+        tick(p, 20000)
+        assert cur(p) == 'short', 'but it does move on'
+        p.close()
+
+@case
+def wishes_new_wish_between_notes_no_duplicate(b):
+    p = wishes_page(b, wishes=make_wishes(48), clock=True)
     p.wishes.insert(0, {'name': 'Late', 'message': 'Arrived while reading', 'created_at': '2026-12-30T10:00:00Z'})
-    p.pg.click('#w-more'); p.pg.wait_for_timeout(300); p.pg.click('#w-more'); p.pg.wait_for_timeout(300)
-    msgs = p.pg.evaluate("[...document.querySelectorAll('#w-list .wish-msg')].map(e => e.textContent)")
-    assert len(msgs) == len(set(msgs)) == 48, (len(msgs), len(set(msgs)))
-    assert not p.visible('#w-more')
+    seen = [cur(p)]
+    for _ in range(47): p.pg.click('#w-next'); tick(p, 950); seen.append(cur(p))
+    assert len(seen) == len(set(seen)) == 48, (len(seen), len(set(seen)))
+    p.close()
+
+@case
+def notes_reduced_motion(b):
+    p = wishes_page(b, wishes=make_wishes(5), reduced=True)
+    p.pg.click('#w-next'); p.pg.wait_for_timeout(200)
+    names = p.pg.evaluate("[...document.querySelectorAll('#w-stage .note')].map(n => getComputedStyle(n).animationName)")
+    assert not any('fly' in a or 'float' in a for a in names), names
     p.close()
 
 @case
 def wishes_empty_and_error(b):
     p = wishes_page(b, wishes=[])
     assert 'Be the first to leave a wish' in p.pg.inner_text('#w-status'), p.pg.inner_text('#w-status')
+    assert p.pg.locator('#w-stage .note').count() == 0 and not p.visible('#w-next')
     p.pg.click('#w-leave'); p.pg.wait_for_timeout(200)
     assert p.active() == ['rsvp'], p.active()
     p.close()
     p = wishes_page(b, wishes=make_wishes(3), wishes_mode='500')
     assert "couldn't load" in p.pg.inner_text('#w-status'), p.pg.inner_text('#w-status')
     assert p.visible('#w-retry')
-    p.wishes_mode = 'ok'; p.pg.click('#w-retry'); p.pg.wait_for_timeout(400)
-    assert p.pg.locator('#w-list .wish').count() == 3 and not p.visible('#w-retry')
+    p.wishes_mode = 'ok'; p.pg.click('#w-retry'); p.pg.wait_for_timeout(500)
+    assert p.pg.locator('#w-stage .note').count() == 1 and not p.visible('#w-retry')
     p.close()
 
 @case
 def wishes_render_as_text(b):
     evil = '<img src=x onerror="window.__x=1">'
     p = wishes_page(b, wishes=[{'name': '<b>Ali</b>', 'message': evil, 'created_at': '2026-12-05T02:00:00Z'}])
-    assert p.pg.evaluate("document.querySelector('#w-list .wish-name').textContent") == '<b>Ali</b>'
-    assert p.pg.evaluate("document.querySelector('#w-list .wish-msg').textContent") == evil
-    assert p.pg.locator('#w-list img, #w-list b').count() == 0
+    assert cur(p, '.wish-name') == '<b>Ali</b>' and cur(p) == evil
+    assert p.pg.locator('#w-stage img, #w-stage b').count() == 0
     assert p.pg.evaluate("window.__x") is None
     p.close()
 
 @case
 def wishes_keep_line_breaks_and_wrap(b):
     p = wishes_page(b, wishes=[{'name': 'Ana', 'message': 'Line one\nLine two', 'created_at': '2026-12-05T02:00:00Z'},
-                               {'name': 'Long', 'message': 'x' * 120, 'created_at': '2026-12-05T01:00:00Z'}], width=320)
-    lines = p.pg.evaluate("(() => { const e = document.querySelector('#w-list .wish-msg'); return Math.round(e.getBoundingClientRect().height / parseFloat(getComputedStyle(e).lineHeight)); })()")
+                               {'name': 'Long', 'message': 'x' * 120, 'created_at': '2026-12-05T01:00:00Z'}], width=320, clock=True)
+    lines = p.pg.evaluate(f"(() => {{ const e = document.querySelector('{CUR} .wish-msg'); return Math.round(e.getBoundingClientRect().height / parseFloat(getComputedStyle(e).lineHeight)); }})()")
     assert lines == 2, lines
-    fit = p.pg.evaluate('''[...document.querySelectorAll('#w-list .wish')].map(c => { const m = c.querySelector('.wish-msg'); return [m.scrollWidth <= m.clientWidth, Math.round(c.getBoundingClientRect().right)]; })''')
-    assert all(ok and right <= 320 for ok, right in fit), fit
+    p.pg.click('#w-next'); tick(p, 1000); p.pg.wait_for_timeout(1100)     # let the fly-in finish
+    fit = p.pg.evaluate(f"(() => {{ const n = document.querySelector('{CUR}'), m = n.querySelector('.wish-msg'); return [m.scrollWidth <= m.clientWidth, Math.round(n.getBoundingClientRect().right)]; }})()")
+    assert fit[0] and fit[1] <= 320, fit
+    p.close()
+
+@case
+def note_has_no_backing_box_once_lace_loads(b):
+    p = wishes_page(b, wishes=make_wishes(2)); p.pg.wait_for_timeout(600)
+    r = p.pg.evaluate(f"[document.getElementById('w-stage').classList.contains('lace'), getComputedStyle(document.querySelector('{CUR}')).backgroundColor]")
+    assert r[0] and r[1] in ('rgba(0, 0, 0, 0)', 'transparent'), r
+    p.close()
+
+@case
+def notes_step_while_paused_is_visible(b):
+    p = wishes_page(b, wishes=make_wishes(10), clock=True)
+    p.pg.wait_for_timeout(1000)
+    p.pg.locator(CUR).click(force=True); tick(p, 100)
+    p.pg.click('#w-next'); tick(p, 1000); p.pg.wait_for_timeout(1100)
+    op = p.pg.evaluate(f"getComputedStyle(document.querySelector('{CUR}')).opacity")
+    assert op == '1' and cur(p) == 'Wish number 1', (op, cur(p))
+    p.close()
+
+@case
+def notes_tap_during_fly_in_still_arrives(b):
+    p = wishes_page(b, wishes=make_wishes(10), clock=True)
+    p.pg.locator(CUR).click(force=True); p.pg.wait_for_timeout(1200)     # tapped mid-arrival
+    op = p.pg.evaluate(f"getComputedStyle(document.querySelector('{CUR}')).opacity")
+    assert op == '1', op
+    p.close()
+
+@case
+def notes_batch_boundary_slow_fetch(b):
+    p = wishes_page(b, wishes=make_wishes(48), clock=True, wish_delay=1.2)
+    for _ in range(19): p.pg.click('#w-next'); tick(p, 950)
+    p.pg.evaluate("window.__pos = []; new MutationObserver(() => __pos.push(document.getElementById('w-pos').textContent)).observe(document.getElementById('w-pos'), {childList: true, characterData: true, subtree: true})")
+    # three quick presses from inside the page, all before the slow batch answers
+    p.pg.evaluate("for (let i = 0; i < 3; i++) document.getElementById('w-next').click()")
+    p.pg.wait_for_timeout(2500); tick(p, 1000)
+    seen = p.pg.evaluate("__pos")
+    assert '1 / 48' not in seen, seen
+    assert p.wish_gets == 2, p.wish_gets
+    assert p.pg.text_content('#w-pos') == '21 / 48' and cur(p) == 'Wish number 20', (p.pg.text_content('#w-pos'), cur(p))
+    p.close()
+
+@case
+def notes_arrows_stay_put(b):
+    long = 'Doa ' * 120
+    p = wishes_page(b, wishes=[{'name': 'L', 'message': long, 'created_at': '2026-12-05T02:00:00Z'}, {'name': 'S', 'message': 'hi', 'created_at': '2026-12-04T02:00:00Z'}], width=320, clock=True)
+    p.pg.wait_for_timeout(1100); y1 = p.pg.evaluate("document.getElementById('w-next').getBoundingClientRect().top + scrollY")
+    p.pg.click('#w-next'); tick(p, 1000); p.pg.wait_for_timeout(1100)
+    y2 = p.pg.evaluate("document.getElementById('w-next').getBoundingClientRect().top + scrollY")
+    assert abs(y1 - y2) < 2, (y1, y2)
+    p.close()
+
+@case
+def notes_keyboard_and_screen_reader(b):
+    p = wishes_page(b, wishes=make_wishes(10), clock=True)
+    assert p.pg.get_attribute('#w-stage', 'aria-live') == 'off', 'no announcements while notes move on their own'
+    p.pg.focus(CUR); p.pg.keyboard.press('Enter'); tick(p, 20000)
+    assert cur(p) == 'Wish number 0' and 'Paused' in p.pg.text_content('#w-pos'), p.pg.text_content('#w-pos')
+    p.pg.keyboard.press('Enter'); tick(p, 6100)
+    assert cur(p) == 'Wish number 1'
+    p.pg.click('#w-next'); tick(p, 300)
+    assert p.pg.get_attribute('#w-stage', 'aria-live') == 'polite', 'a guest-chosen note is announced'
     p.close()
 
 @case
@@ -724,9 +872,9 @@ def rsvp_then_read_wishes(b):
     p.pg.click('#r-send'); p.pg.wait_for_selector('#rsvp-thanks', state='visible')
     assert p.visible('#read-wishes')
     before = p.wish_gets
-    p.pg.click('#read-wishes'); p.pg.wait_for_timeout(400)
+    p.pg.click('#read-wishes'); p.pg.wait_for_timeout(500)
     assert p.active() == ['wishes'] and p.wish_gets > before, (p.active(), p.wish_gets)
-    assert p.pg.inner_text('#w-list .wish:first-child .wish-msg') == 'Selamat pengantin baru!'
+    assert cur(p) == 'Selamat pengantin baru!'
     assert p.pg.text_content('#w-count') == '6 wishes'
     p.close()
 

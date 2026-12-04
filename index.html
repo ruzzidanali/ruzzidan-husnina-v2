@@ -262,24 +262,42 @@ a{color:inherit}
 
 #story{padding-left:20px;padding-right:20px}
 #story .lede{max-width:none;font-size:13.5px;line-height:1.7}
-/* Wishes & Du'a */
-#wishes{background:var(--paper);min-height:100svh}
-.wishes-band{padding:46px 20px 40px;text-align:center;background-position:center 18%}
-.wishes-band h2,.wishes-band p{text-shadow:0 2px 12px rgba(0,0,0,.85),0 0 2px rgba(0,0,0,.6)}
+/* Wishes & Du'a: flying lace notes on the dark lilies */
+#wishes{min-height:100svh;background-size:cover;background-position:center top;background-attachment:scroll}
+.wishes-band{padding:42px 20px 6px;text-align:center}
 .wishes-band h2{font-size:clamp(40px,12vw,54px);color:#efe9dd}
 .wishes-band p{font-style:italic;font-size:14px;color:#d9d2c5;margin-top:8px}
-.wishes-wrap{padding:22px 18px 44px;text-align:center}
-#w-count{font:500 13px/1 var(--caps);letter-spacing:.14em;text-transform:uppercase;color:var(--soft);margin-bottom:18px}
-#w-count:not(:empty)::before,#w-count:not(:empty)::after{content:"\2014";margin:0 .6em;color:#c9bfae}
-#w-list{display:flex;flex-direction:column;gap:14px;text-align:center}
-.wish{background:#fbf8f2;border:1px solid #d9d0c2;border-radius:6px;padding:20px 18px 16px;outline:1px dotted rgba(150,138,120,.35);outline-offset:-7px}
+.wishes-band h2,.wishes-band p,#w-count{text-shadow:0 2px 12px rgba(0,0,0,.85),0 0 2px rgba(0,0,0,.6)}
+.wishes-wrap{padding:16px 10px 48px;text-align:center}
+#w-count{font:500 13px/1 var(--caps);letter-spacing:.14em;text-transform:uppercase;color:#d9d2c5;margin-bottom:10px}
+#w-count:not(:empty)::before,#w-count:not(:empty)::after{content:"\2014";margin:0 .6em;color:#8f877b}
+#w-stage{display:grid;align-items:start;min-height:300px;padding:12px 0}
+#w-stage>.note{grid-area:1/1}
+.wish.note{--tilt:1;border:44px solid transparent;border-image:url(assets/lace-note.webp) 118 fill round;background:#efe9de;background-clip:padding-box;
+  padding:0 6px;text-align:center;cursor:pointer;filter:drop-shadow(0 14px 22px rgba(0,0,0,.45));
+  animation:flyIn .9s cubic-bezier(.2,.8,.2,1) both,float 3s ease-in-out .9s infinite alternate}
+.wish.note.leave{animation:flyOut .85s ease-in forwards;pointer-events:none}
+#w-stage.paused .note{animation-play-state:running,paused}   /* arrive/leave always finish; only the float stops */
+#w-stage.lace .wish.note{background:transparent}   /* backing only while the lace picture is missing */
+@keyframes flyIn{from{opacity:0;transform:translate(calc(-34px * var(--tilt)),80px) rotate(calc(-9deg * var(--tilt)))}to{opacity:1;transform:translateY(0) rotate(calc(-1.2deg * var(--tilt)))}}
+@keyframes float{from{transform:translateY(0) rotate(calc(-1.2deg * var(--tilt)))}to{transform:translateY(-6px) rotate(calc(1.2deg * var(--tilt)))}}
+@keyframes flyOut{from{opacity:1}to{opacity:0;transform:translate(calc(70px * var(--tilt)),-110px) rotate(calc(11deg * var(--tilt)))}}
+@keyframes fadeIn{from{opacity:0}to{opacity:1}}
+@keyframes fadeOut{to{opacity:0}}
 .wish-msg{font-style:italic;font-size:14.5px;line-height:1.65;color:var(--ink);white-space:pre-line;overflow-wrap:anywhere}
-.wish-name{font-size:30px;margin-top:10px;color:var(--ink);overflow-wrap:anywhere}
-.wish-date{font:500 11px/1 var(--caps);letter-spacing:.14em;color:#9a9083;margin-top:6px}
-#w-status{font-style:italic;color:var(--soft);margin:16px 0 4px;min-height:1px}
-#w-retry,#w-more,#w-leave{display:block;margin:14px auto 0;padding:9px 22px;border-radius:999px;font:600 12px var(--caps);letter-spacing:.12em;text-transform:uppercase}
-#w-retry,#w-more{border:1.2px solid var(--ink)}
-#w-leave{background:var(--taupe);color:#fff;margin-top:22px}
+.wish-name{font-size:30px;margin-top:8px;color:var(--ink);overflow-wrap:anywhere}
+.wish-date{font:500 11px/1 var(--caps);letter-spacing:.14em;color:#8a8073;margin-top:6px}
+.wish.note.long .wish-msg{font-size:13px;line-height:1.55}
+.wish.note.long .wish-name{font-size:26px;margin-top:4px}
+@media (max-width:380px){.wish.note{border-width:34px}}
+.w-nav{display:flex;align-items:center;justify-content:center;gap:22px;margin:2px 0 6px;color:#efe9dd}
+.w-nav button{width:40px;height:40px;border-radius:50%;border:1.2px solid rgba(239,233,221,.6);font-size:24px;line-height:1;color:#efe9dd}
+#w-pos{font:500 13px/1 var(--caps);letter-spacing:.12em;min-width:96px}
+#w-status{font-style:italic;color:#d9d2c5;margin:16px 0 4px;min-height:1px}
+#w-retry,#w-leave{display:block;margin:14px auto 0;padding:9px 22px;border-radius:999px;font:600 12px var(--caps);letter-spacing:.12em;text-transform:uppercase}
+#w-retry{border:1.2px solid #efe9dd;color:#efe9dd}
+#w-leave{background:#efe9dd;color:var(--ink);margin-top:22px}
+@media (prefers-reduced-motion:reduce){.wish.note{animation:fadeIn .5s both!important}.wish.note.leave{animation:fadeOut .5s forwards!important}}
 #read-wishes{display:inline-block;margin-top:14px;font:600 12px/1 var(--caps);letter-spacing:.1em;text-decoration:underline;text-transform:uppercase}
 @media (max-width:400px){#menu{gap:13px;padding:0 12px;font-size:13px}}
 
@@ -435,17 +453,21 @@ a{color:inherit}
   </div>
 </section>
 
-<section id="wishes" class="view">
-  <div class="wishes-band lily" data-art="lily-bg">
+<section id="wishes" class="view lily" data-art="lily-bg">
+  <div class="wishes-band">
     <h2 class="script">Wishes &amp; Du'a</h2>
     <p>Words of love from our family and friends</p>
   </div>
   <div class="wishes-wrap">
     <p id="w-count"></p>
-    <div id="w-list" role="list"></div>
-    <p id="w-status" role="status" aria-live="polite"></p>
+    <div class="w-nav" id="w-nav" hidden>
+      <button id="w-prev" type="button" aria-label="Previous wish">&#8249;</button>
+      <span id="w-pos"></span>
+      <button id="w-next" type="button" aria-label="Next wish">&#8250;</button>
+    </div>
+    <div id="w-stage" aria-live="off"></div>
+    <p id="w-status" role="status"></p>
     <button id="w-retry" type="button" hidden>Try again</button>
-    <button id="w-more" type="button" hidden>Show more wishes</button>
     <button id="w-leave" type="button">Leave your wish</button>
   </div>
 </section>
@@ -580,6 +602,14 @@ async function fetchWishes(before, fetchFn = (...a) => fetch(...a)) {
   const rows = await res.json();
   return { rows, total: parseTotal(res.headers && res.headers.get('content-range')) };
 }
+// which wish comes next: forward past the loaded ones asks for the next batch, the very end loops to the newest
+function wishStep(index, loaded, total, dir) {
+  if (!loaded) return { index: 0, needMore: false };
+  if (dir < 0) return { index: index > 0 ? index - 1 : loaded - 1, needMore: false };
+  if (index + 1 < loaded) return { index: index + 1, needMore: false };
+  const more = total == null ? loaded % WISHES_PAGE === 0 : loaded < total;
+  return more ? { index: index + 1, needMore: true } : { index: 0, needMore: false };
+}
 // </logic>
 
 // ---- UI ----
@@ -593,7 +623,7 @@ function showView(name, push = true) {
   document.querySelectorAll('#menu a').forEach(a => a.classList.toggle('current', a.dataset.view === name));
   window.scrollTo(0, 0);
   if (typeof syncMini === 'function') syncMini();
-  if (name === 'wishes') loadWishes(true);
+  if (name === 'wishes') loadWishes(true); else if (typeof scheduleNote === 'function') scheduleNote();
 }
 
 function useAsset(el, base) {
@@ -751,37 +781,88 @@ $('#rsvp-form').addEventListener('submit', async e => {
 });
 $('#back-home').addEventListener('click', e => { e.preventDefault(); showView('invite'); });
 
-// Wishes & Du'a (read only)
-var wShown = 0, wTotal = null, wLast = null, wToken = 0;
+// Wishes & Du'a (read only): one lace note at a time, a new one every 6 s
+var wishes = [], wIndex = 0, wTotal = null, wLast = null, wToken = 0, wTimer = null, wPaused = false, wTilt = 1, wMore = null, wGen = 0;
+const NOTE_MS = 6000, LEAVE_MS = 900, LONG_WISH = 180;
+// long wishes stay longer: about 45 ms a character, never less than 6 s
+const noteMs = w => Math.max(NOTE_MS, 2500 + String((w && w.message) || '').length * 45);
 function wishCard(w) {
-  const card = document.createElement('article'); card.className = 'wish'; card.setAttribute('role', 'listitem');
+  const card = document.createElement('article'); card.className = 'wish';
   const msg = document.createElement('p'); msg.className = 'wish-msg'; msg.textContent = w.message;
   const name = document.createElement('p'); name.className = 'wish-name script'; name.textContent = w.name;
   const date = document.createElement('p'); date.className = 'wish-date'; date.textContent = w.created_at ? formatWishDate(w.created_at) : '';
   card.append(msg, name, date); return card;
 }
+const multiWish = () => wishes.length > 1 || (wTotal || 0) > 1;
+function wishPos() {
+  $('#w-pos').textContent = (wIndex + 1) + ' / ' + (wTotal != null ? wTotal : wishes.length) + (wPaused ? ' \u00b7 Paused' : '') + (wMore ? ' \u2026' : '');
+  $('#w-nav').hidden = !multiWish();
+}
+function scheduleNote() {
+  clearTimeout(wTimer); wTimer = null;
+  const onPage = (document.querySelector('.view.active') || {}).id === 'wishes';
+  if (!onPage || document.hidden || wPaused || !multiWish()) return;
+  wTimer = setTimeout(() => stepNote(1, false), noteMs(wishes[wIndex]));
+}
+function renderNote() {
+  const stage = $('#w-stage'), hadFocus = stage.contains(document.activeElement);
+  stage.querySelectorAll('.note.leave').forEach(n => n.remove());          // never more than one leaving
+  stage.querySelectorAll('.note').forEach(n => { n.classList.add('leave'); n.tabIndex = -1; setTimeout(() => n.remove(), LEAVE_MS); });
+  const w = wishes[wIndex], note = wishCard(w); note.classList.add('note'); note.tabIndex = 0;
+  if (String(w.message || '').length > LONG_WISH) note.classList.add('long');
+  note.style.setProperty('--tilt', wTilt); wTilt = -wTilt;
+  note.setAttribute('aria-label', 'Wish from ' + w.name + '. Tap or press Enter to pause.');
+  stage.append(note); wishPos();
+  if (hadFocus) note.focus({ preventScroll: true });
+}
+async function stepNote(dir, manual = true) {
+  if (!wishes.length || wMore) return;                       // a batch is loading: ignore extra presses
+  $('#w-stage').setAttribute('aria-live', manual || wPaused ? 'polite' : 'off');
+  const gen = wGen, st = wishStep(wIndex, wishes.length, wTotal, dir);
+  if (st.needMore) {
+    wMore = loadWishes(false); wishPos(); clearTimeout(wTimer);
+    try { await wMore; } finally { wMore = null; }
+    if (gen !== wGen) return;                                // the page was reopened meanwhile
+    if (st.index >= wishes.length) st.index = 0;             // nothing more came back: loop to the newest
+  }
+  wIndex = st.index; renderNote(); scheduleNote();
+}
+function togglePause() {
+  wPaused = !wPaused; $('#w-stage').classList.toggle('paused', wPaused);
+  $('#w-stage').setAttribute('aria-live', wPaused ? 'polite' : 'off'); wishPos(); scheduleNote();
+}
 async function loadWishes(reset) {
-  if (reset) { wShown = 0; wTotal = null; wLast = null; $('#w-list').replaceChildren(); $('#w-count').textContent = ''; }
-  const token = ++wToken, first = wShown === 0;
-  $('#w-status').textContent = 'Loading wishes\u2026'; $('#w-retry').hidden = true; $('#w-more').hidden = true;
+  if (reset) { wGen++; wishes = []; wIndex = 0; wTotal = null; wLast = null; wPaused = false; wMore = null; clearTimeout(wTimer);
+    $('#w-stage').replaceChildren(); $('#w-stage').classList.remove('paused'); $('#w-stage').setAttribute('aria-live', 'off');
+    $('#w-count').textContent = ''; $('#w-nav').hidden = true; }
+  const token = ++wToken, first = wishes.length === 0;
+  if (first) $('#w-status').textContent = 'Loading wishes\u2026';
+  $('#w-retry').hidden = true;
   try {
     const { rows, total } = await fetchWishes(wLast);
     if (token !== wToken) return;            // a newer load started; drop this one
-    for (const r of rows) $('#w-list').append(wishCard(r));
+    const before = wishes.length;
+    wishes.push(...rows);
     if (rows.length) wLast = rows[rows.length - 1].created_at;
-    // first page: total is everything; later pages: total is what was still left before this batch
-    if (total != null) wTotal = first ? total : wShown + total;
-    wShown += rows.length;
+    // first batch: total is everything; later: total is what was still left before this batch
+    if (total != null) wTotal = first ? total : before + total;
     $('#w-count').textContent = wTotal ? wTotal + (wTotal === 1 ? ' wish' : ' wishes') : '';
-    $('#w-status').textContent = wShown ? '' : 'Be the first to leave a wish';
-    $('#w-more').hidden = total != null ? wShown >= wTotal : rows.length < WISHES_PAGE;
+    $('#w-status').textContent = wishes.length ? '' : 'Be the first to leave a wish';
+    if (first && wishes.length) { renderNote(); scheduleNote(); } else wishPos();
   } catch (e) {
     if (token !== wToken) return;
-    $('#w-status').textContent = "Wishes couldn't load. Please try again."; $('#w-retry').hidden = false;
+    if (first) { $('#w-status').textContent = "Wishes couldn't load. Please try again."; $('#w-retry').hidden = false; }
   }
 }
-$('#w-more').addEventListener('click', () => loadWishes(false));
-$('#w-retry').addEventListener('click', () => loadWishes(wShown === 0));
+$('#w-stage').addEventListener('click', e => { if (e.target.closest('.note:not(.leave)')) togglePause(); });
+$('#w-stage').addEventListener('keydown', e => {
+  if ((e.key === 'Enter' || e.key === ' ') && e.target.closest('.note:not(.leave)')) { e.preventDefault(); togglePause(); }
+});
+$('#w-prev').addEventListener('click', () => stepNote(-1, true));
+$('#w-next').addEventListener('click', () => stepNote(1, true));
+$('#w-retry').addEventListener('click', () => loadWishes(true));
+document.addEventListener('visibilitychange', scheduleNote);
+{ const lace = new Image(); lace.onload = () => $('#w-stage').classList.add('lace'); lace.src = 'assets/lace-note.webp'; }
 $('#w-leave').addEventListener('click', () => showView('rsvp'));
 $('#read-wishes').addEventListener('click', e => { e.preventDefault(); showView('wishes'); });
 
