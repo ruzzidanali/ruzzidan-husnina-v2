@@ -1,0 +1,109 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Ruzzidan & Husnina</title>
+</head>
+<body>
+<script>
+// <logic>
+// ---- Edit these. Everything a guest reads that may change lives here. ----
+const CONFIG = {
+  weddingAt: '2027-07-03T11:00:00+08:00',
+  // RSVP closes after the end of this day (Malaysia time). Format 'YYYY-MM-DD', or null for no deadline.
+  rsvpDeadline: (typeof window !== 'undefined' && window.__RSVP_DEADLINE__ !== undefined) ? window.__RSVP_DEADLINE__ : null,
+  venueName: 'Majlis Perkahwinan',
+  venueAddress: 'No. 201, Lorong TSR 48, Taman Sri Rembau Fasa 2, 71300 Rembau, Negeri Sembilan',
+  // Phone: any Malaysian format, e.g. '012-345 6789'. Leave '' to hide the WhatsApp button.
+  contacts: [
+    { name: 'Name Here', label: "Groom's Sister", phone: '' },
+    { name: 'Name Here', label: "Bride's Auntie", phone: '' }
+  ],
+  // REPLACE ME: your own love story (placeholder in the reference's tone).
+  story: 'Some love stories begin with a grand moment; ours began quietly, in small conversations that grew into shared laughter, patience and steady support. Along the way we found not only love but friendship, trust and a shared vision for the years ahead.',
+  storyLine2: 'Written by Allah, nurtured with love, and blessed with faith, our two hearts have found their forever home in each other.'
+};
+
+const SUPABASE_URL = 'https://cgzgjpptvwliyuqfigzd.supabase.co';
+const SUPABASE_KEY = 'sb_publishable_GTFmM5vaa2bLQUnBN5t8qw_AyhkJhrL';
+const WEDDING_AT = new Date(CONFIG.weddingAt);
+const MONTHS = ['JANUARY','FEBRUARY','MARCH','APRIL','MAY','JUNE','JULY','AUGUST','SEPTEMBER','OCTOBER','NOVEMBER','DECEMBER'];
+
+function countdownParts(now, target) {
+  const diff = target - now;
+  if (!(diff > 0)) return { days: 0, hours: 0, minutes: 0, seconds: 0, passed: true };
+  const s = Math.floor(diff / 1000);
+  return { days: Math.floor(s / 86400), hours: Math.floor(s % 86400 / 3600), minutes: Math.floor(s % 3600 / 60), seconds: s % 60, passed: false };
+}
+function normalizePhone(raw) {
+  const p = String(raw == null ? '' : raw).replace(/[\s\-()]/g, '');
+  return /^(\+?60\d{8,12}|0\d{8,14})$/.test(p) ? p : null;
+}
+function validateRsvp({ name, phone, attendance, pax }) {
+  const n = String(name || '').trim();
+  if (n.length < 1 || n.length > 80) return { ok: false, error: 'Please enter your name (up to 80 characters).' };
+  const ph = normalizePhone(phone);
+  if (!ph) return { ok: false, error: 'Please enter a valid phone number, e.g. 012-345 6789.' };
+  if (attendance !== 'hadir' && attendance !== 'tidak_hadir') return { ok: false, error: 'Please let us know if you can attend.' };
+  let px = 1;
+  if (attendance === 'hadir' && pax !== undefined) {
+    px = Number(pax);
+    if (!Number.isInteger(px) || px < 1 || px > 10) return { ok: false, error: 'Number of guests must be between 1 and 10.' };
+  }
+  return { ok: true, value: { name: n, phone: ph, attendance, pax: px } };
+}
+function validateWish({ name, message }) {
+  const n = String(name || '').trim(), m = String(message || '').trim();
+  if (n.length < 1 || n.length > 80) return { ok: false, error: 'Please enter your name (up to 80 characters).' };
+  if (m.length < 1) return { ok: false, error: 'Please write your wish.' };
+  if (m.length > 500) return { ok: false, error: 'Your wish is too long (up to 500 characters).' };
+  return { ok: true, value: { name: n, message: m } };
+}
+function sbHeaders(extra) { return Object.assign({ apikey: SUPABASE_KEY }, extra || {}); }
+async function postRow(table, row, fetchFn = (...a) => fetch(...a)) {
+  try {
+    const res = await fetchFn(SUPABASE_URL + '/rest/v1/' + table, {
+      method: 'POST', headers: sbHeaders({ 'Content-Type': 'application/json', Prefer: 'return=minimal' }), body: JSON.stringify(row)
+    });
+    return { ok: !!(res && res.ok) };
+  } catch (e) { return { ok: false }; }
+}
+function rsvpOpen(now, deadline) {
+  if (!deadline) return true;
+  const closesAt = new Date(deadline + 'T00:00:00+08:00').getTime() + 864e5;
+  return now.getTime() < closesAt;
+}
+function formatDeadline(deadline) {
+  const [y, mo, d] = deadline.split('-').map(Number);
+  const suf = (d % 100 >= 11 && d % 100 <= 13) ? 'TH' : ({ 1: 'ST', 2: 'ND', 3: 'RD' }[d % 10] || 'TH');
+  return d + suf + ' ' + MONTHS[mo - 1] + ' ' + y;
+}
+function waLink(phone) {
+  const p = normalizePhone(phone);
+  if (!p) return null;
+  return 'https://wa.me/' + p.replace(/^\+/, '').replace(/^0/, '60');
+}
+function mapLinks(address) {
+  const q = encodeURIComponent(address);
+  return { google: 'https://www.google.com/maps/search/?api=1&query=' + q, waze: 'https://waze.com/ul?q=' + q + '&navigate=yes' };
+}
+async function submitRsvp(form, fetchFn = (...a) => fetch(...a)) {
+  const v = validateRsvp(form);
+  if (!v.ok) return { rsvp: 'invalid', wish: 'none', error: v.error };
+  const wishText = String(form.wish || '').trim();
+  let wish = null;
+  if (wishText) {
+    const w = validateWish({ name: form.name, message: wishText });
+    if (!w.ok) return { rsvp: 'invalid', wish: 'none', error: w.error };
+    wish = w.value;
+  }
+  if (!(await postRow('rsvps', v.value, fetchFn)).ok) return { rsvp: 'fail', wish: 'none' };
+  if (!wish) return { rsvp: 'ok', wish: 'none' };
+  for (let i = 0; i < 2; i++) if ((await postRow('wishes', wish, fetchFn)).ok) return { rsvp: 'ok', wish: 'ok' };
+  return { rsvp: 'ok', wish: 'fail' };
+}
+// </logic>
+</script>
+</body>
+</html>
