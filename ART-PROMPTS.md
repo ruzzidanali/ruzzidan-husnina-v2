@@ -21,6 +21,7 @@ In ChatGPT, add "on a transparent background, PNG" to the prompt, or remove the 
 | `polaroid.png` | 800 x 1000, transparent window | the polaroid frame around your RSVP photo |
 | `grass.jpg` | 1440 x 640 | meadow band behind the countdown |
 | `tl-arrival.png`, `tl-rings.png`, `tl-dining.png`, `tl-photo.png`, `tl-car.png` | 1024 x 1024, plain white background | the five Our Timeline drawings (the page blends the white into the cream) |
+| `lockets.png` | 1024 x 1024, plain white background | the two heart lockets with H and R under "Rsvp" (the page blends the white into the cream) |
 | `og.jpg` | 1200 x 630 | the preview picture WhatsApp shows with the link (see README) |
 
 ### Prompts
@@ -57,6 +58,11 @@ The black background and black opening are deliberate: the page blends the black
 
 **grass**
 > Photorealistic wide landscape photo of a wild meadow at dusk, seen from eye level close to the ground. Tall soft green grass fills the whole frame, dotted with small white wildflowers like Queen Anne's lace and baby's breath, some in sharp focus in the middle and the rest softly blurred in front and behind. Muted, slightly dark sage and olive greens, soft diffused light, calm and romantic, gentle film grain. No sky, no horizon, no people, no buildings, no text. Even tone across the image so white text can sit on top. Horizontal 9:4, 1440 x 640.
+
+### RSVP lockets
+
+**lockets**
+> Hand-drawn ink line illustration in the style of a delicate wedding stationery sketch: thin black fine-liner pen lines of even weight, slightly loose like a real pen drawing, no colour, no fill, no shading, no grey, pure black lines on a plain pure white background. Subject: two small heart-shaped lockets side by side, slightly overlapping and tilted towards each other, hanging from thin chains that meet at the top in a small tied ribbon bow. The left locket has a capital letter "H" engraved in the centre and the right locket has a capital letter "R", both in a simple elegant serif. Centred with generous white space around it, square 1024 x 1024, no other text.
 
 ### Our Timeline drawings
 

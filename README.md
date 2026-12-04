@@ -11,7 +11,7 @@ Phone-first digital wedding invitation in the calla-lily style. One file (`index
 
 ## Edit the details
 Everything that may change is in the `CONFIG` block near the top of the script in `index.html`:
-- `rsvpDeadline`: exactly `'2027-06-01'` style (a mistyped date is ignored and the form stays open), or `null`. After the end of that day (Malaysia time) the form closes and says RSVPs are closed. While it is set, the RSVP page shows "PLEASE RSVP BEFORE …".
+- `rsvpDeadline`: set to `'2027-07-03'`; exactly `'2027-06-01'` style (a mistyped date is ignored and the form stays open), or `null`. After the end of that day (Malaysia time) the form closes and says RSVPs are closed. While it is set, the RSVP page shows "PLEASE RSVP BEFORE …".
 - `contacts`: name, label and phone for your sister and her auntie. A WhatsApp button appears once a phone number is filled in (any Malaysian format, e.g. `012-345 6789`).
 - `story`, `storyLine2`: the love-story text (the current text is a placeholder).
 

@@ -200,11 +200,11 @@ def rsvp_closed_after_deadline(b):
 
 @case
 def rsvp_deadline_line(b):
-    p = rsvp_page(b)
+    p = rsvp_page(b, init_script="window.__RSVP_DEADLINE__ = null")
     assert not p.visible('#deadline-line'), 'no deadline set: line hidden'
     p.close()
     p = rsvp_page(b, init_script="window.__RSVP_DEADLINE__ = '2027-06-01'")
-    assert p.pg.inner_text('#deadline-line') == 'PLEASE RSVP BEFORE 1ST JUNE 2027', p.pg.inner_text('#deadline-line')
+    assert p.pg.inner_text('#deadline-line').replace('\n', '') == 'PLEASE RSVP BEFORE 1ST JUNE 2027', p.pg.inner_text('#deadline-line')
     assert p.visible('#rsvp-form')
     p.close()
 
@@ -583,6 +583,23 @@ def dua_photo_in_lace_frame(b):
     assert not darker, darker[:3]
     p.pg.locator('#dua').screenshot(path=OUT + '/10-dua.png')
     p.close()
+
+@case
+def rsvp_page_heading_lockets_message_deadline(b):
+    for w, h in [(320, 568), (360, 740), (390, 844), (430, 932), (480, 820)]:
+        ctx = b.new_context(viewport={'width': w, 'height': h}); pg = ctx.new_page()
+        pg.goto(URL + '#rsvp'); pg.wait_for_timeout(400)
+        r = pg.evaluate('''(() => { const h = document.querySelector('#rsvp .h-script'), m = document.getElementById('rsvp-msg'), d = document.getElementById('deadline-line');
+          const lk = document.querySelector('#rsvp .lockets');
+          const lh = parseFloat(getComputedStyle(m).lineHeight);
+          return { font: getComputedStyle(h).fontFamily, lines: Math.round(m.getBoundingClientRect().height / lh),
+            deadline: d.innerText.split(String.fromCharCode(10)).join(''), sup: !!d.querySelector('sup'), visible: d.offsetParent !== null,
+            lockets: lk && lk.dataset.art, blend: lk && getComputedStyle(lk).mixBlendMode }; })()''')
+        assert r['font'].startswith('"Pinyon Script"'), (w, r)
+        assert r['lines'] == 2, (w, r)
+        assert r['visible'] and r['deadline'] == 'PLEASE RSVP BEFORE 3RD JULY 2027' and r['sup'], (w, r)
+        assert r['lockets'] == 'lockets' and r['blend'] == 'multiply', (w, r)
+        ctx.close()
 
 if __name__ == '__main__':
     failed = 0

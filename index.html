@@ -212,6 +212,11 @@ a{color:inherit}
 #rsvp{background:var(--paper);min-height:100svh}
 .rsvp-wrap{padding:34px 28px 30px;text-align:center}
 .rsvp-wrap .h-script{font-size:60px;margin-bottom:4px}
+.lockets{display:block;width:150px;height:120px;margin:0 auto 14px;background:center/contain no-repeat;mix-blend-mode:multiply}
+.lockets.has-art svg{display:none}
+.lockets svg{display:block;margin:20px auto 0}
+#rsvp-msg{max-width:none;margin:0 -12px;font-size:clamp(10.5px,3.2vw,14px);line-height:1.6;color:var(--ink)}
+#deadline-line sup{font-size:.62em;vertical-align:.55em;line-height:0}
 .hearts{width:120px;height:80px;margin:0 auto 18px;stroke:var(--ink);fill:none;stroke-width:1.6}
 .hearts text{font:500 15px var(--serif);fill:var(--ink);stroke:none}
 .rsvp-wrap .lede{color:var(--ink)}
@@ -366,13 +371,13 @@ a{color:inherit}
 <section id="rsvp" class="view">
   <div class="rsvp-wrap">
     <h2 class="h-script script">Rsvp</h2>
-    <svg class="hearts" viewBox="0 0 120 80" aria-hidden="true">
+    <span class="lockets" data-art="lockets"><svg class="hearts" viewBox="0 0 120 80" aria-hidden="true">
       <path d="M38 70C16 54 6 42 6 30 6 21 13 14 22 14c7 0 12 4 16 9 4-5 9-9 16-9 9 0 16 7 16 16 0 12-10 24-32 40z" transform="rotate(-10 38 40)"/>
       <path d="M82 66C60 50 50 38 50 26 50 17 57 10 66 10c7 0 12 4 16 9 4-5 9-9 16-9 9 0 16 7 16 16 0 12-10 24-32 40z" transform="rotate(10 82 36)"/>
       <path d="M40 8c6-8 18-6 20 2M80 4c-6-6-16-2-18 6"/>
-      <text x="31" y="48">R</text><text x="78" y="44">H</text>
-    </svg>
-    <p class="lede">We would love for you to be part of our celebration. Please fill in the form below to let us know if you can make it.</p>
+      <text x="31" y="48">H</text><text x="78" y="44">R</text>
+    </svg></span>
+    <p class="lede" id="rsvp-msg">We would love for you to be part of our celebration. Please fill in the form below to let us know if you can make it.</p>
     <p id="deadline-line" hidden></p>
 
     <form id="rsvp-form" novalidate>
@@ -414,7 +419,7 @@ a{color:inherit}
 const CONFIG = {
   weddingAt: '2027-07-03T11:00:00+08:00',
   // RSVP closes after the end of this day (Malaysia time). Format 'YYYY-MM-DD', or null for no deadline.
-  rsvpDeadline: (typeof window !== 'undefined' && window.__RSVP_DEADLINE__ !== undefined) ? window.__RSVP_DEADLINE__ : null,
+  rsvpDeadline: (typeof window !== 'undefined' && window.__RSVP_DEADLINE__ !== undefined) ? window.__RSVP_DEADLINE__ : '2027-07-03',
   venueAddress: 'No. 201, Lorong TSR 48, Taman Sri Rembau Fasa 2, 71300 Rembau, Negeri Sembilan',
   // Phone: any Malaysian format, e.g. '012-345 6789'. Leave '' to hide the WhatsApp button.
   contacts: [
@@ -653,7 +658,11 @@ document.querySelectorAll('.choice').forEach(b => b.addEventListener('click', ()
   document.querySelectorAll('.choice').forEach(x => x.classList.toggle('on', x === b));
   $('#pax-row').hidden = attendance !== 'hadir';
 }));
-if (validDeadline(CONFIG.rsvpDeadline)) { $('#deadline-line').textContent = 'PLEASE RSVP BEFORE ' + formatDeadline(CONFIG.rsvpDeadline); $('#deadline-line').hidden = false; }
+if (validDeadline(CONFIG.rsvpDeadline)) {
+  const [, day, suf, rest] = formatDeadline(CONFIG.rsvpDeadline).match(/^(\d+)(ST|ND|RD|TH) (.*)$/);
+  const sup = document.createElement('sup'); sup.textContent = suf;
+  $('#deadline-line').replaceChildren('PLEASE RSVP BEFORE ' + day, sup, ' ' + rest); $('#deadline-line').hidden = false;
+}
 if (!rsvpOpen(new Date(), CONFIG.rsvpDeadline)) { $('#rsvp-form').hidden = true; $('#deadline-line').hidden = true; $('#rsvp-closed').hidden = false; }
 let sending = false;
 $('#rsvp-form').addEventListener('submit', async e => {
