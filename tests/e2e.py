@@ -892,6 +892,20 @@ def notes_calm_transitions(b):
     assert sec(nx) >= 0.3, ('the next note waits a moment for the old one to start leaving', nx)
     p.close()
 
+@case
+def notes_centred_on_one_screen(b):
+    for w, h in [(320, 568), (390, 844), (430, 932)]:
+        p = Page(b, wishes=[{'name': 'Kak Long', 'message': 'Tahniah! Semoga berbahagia hingga ke Jannah.', 'created_at': '2026-12-04T02:00:00Z'},
+                            {'name': 'B', 'message': 'hi', 'created_at': '2026-12-03T02:00:00Z'}], width=w, height=h)
+        p.pg.click('#menu a[data-view="wishes"]'); p.pg.wait_for_timeout(2800)
+        r = p.pg.evaluate('''(() => { const st = document.getElementById('w-stage').getBoundingClientRect(),
+            n = document.querySelector('#w-stage .note:not(.leave)').getBoundingClientRect(), lv = document.getElementById('w-leave').getBoundingClientRect();
+            return { noteMid: (n.top + n.bottom) / 2, stageMid: (st.top + st.bottom) / 2, leaveBottom: lv.bottom, vh: innerHeight,
+                     scroll: document.documentElement.scrollHeight }; })()''')
+        assert abs(r['noteMid'] - r['stageMid']) < 8, (w, h, r)
+        assert r['scroll'] <= r['vh'] + 1 and r['leaveBottom'] >= r['vh'] - 90, (w, h, r)
+        p.close()
+
 if __name__ == '__main__':
     failed = 0
     with sync_playwright() as pw:

@@ -263,15 +263,17 @@ a{color:inherit}
 #story{padding-left:20px;padding-right:20px}
 #story .lede{max-width:none;font-size:13.5px;line-height:1.7}
 /* Wishes & Du'a: flying lace notes on the dark lilies */
-#wishes{min-height:100svh;background-size:cover;background-position:center top;background-attachment:scroll}
-.wishes-band{padding:42px 20px 6px;text-align:center}
-.wishes-band h2{font-size:clamp(40px,12vw,54px);color:#efe9dd}
+#wishes{min-height:100vh;min-height:100svh;background-size:cover;background-position:center top;background-attachment:scroll}
+/* one screen tall: the note sits in the middle of whatever space is left */
+#wishes.active{display:flex;flex-direction:column}
+.wishes-band{padding:clamp(16px,4.5vh,42px) 20px 4px;text-align:center}
+.wishes-band h2{font-size:clamp(36px,min(12vw,7vh),54px);color:#efe9dd}
 .wishes-band p{font-style:italic;font-size:14px;color:#d9d2c5;margin-top:8px}
 .wishes-band h2,.wishes-band p,#w-count{text-shadow:0 2px 12px rgba(0,0,0,.85),0 0 2px rgba(0,0,0,.6)}
-.wishes-wrap{padding:16px 10px 48px;text-align:center}
+.wishes-wrap{flex:1;display:flex;flex-direction:column;padding:clamp(6px,1.8vh,16px) 10px clamp(16px,3vh,30px);text-align:center}
 #w-count{font:500 13px/1 var(--caps);letter-spacing:.14em;text-transform:uppercase;color:#d9d2c5;margin-bottom:10px}
 #w-count:not(:empty)::before,#w-count:not(:empty)::after{content:"\2014";margin:0 .6em;color:#8f877b}
-#w-stage{display:grid;align-items:start;min-height:300px;padding:12px 0}
+#w-stage{flex:1;display:grid;align-items:center;padding:8px 0}
 #w-stage>.note{grid-area:1/1}
 .wish.note{--tilt:1;border:44px solid transparent;border-image:url(assets/lace-note.webp) 118 fill round;background:#efe9de;background-clip:padding-box;
   padding:0 6px;text-align:center;cursor:pointer;filter:drop-shadow(0 14px 22px rgba(0,0,0,.45));
@@ -293,10 +295,11 @@ a{color:inherit}
 .w-nav{display:flex;align-items:center;justify-content:center;gap:22px;margin:2px 0 6px;color:#efe9dd}
 .w-nav button{width:40px;height:40px;border-radius:50%;border:1.2px solid rgba(239,233,221,.6);font-size:24px;line-height:1;color:#efe9dd}
 #w-pos{font:500 13px/1 var(--caps);letter-spacing:.12em;min-width:96px}
-#w-status{font-style:italic;color:#d9d2c5;margin:16px 0 4px;min-height:1px}
+#w-status{font-style:italic;color:#d9d2c5;margin:4px 0 0}
+#w-status:empty{display:none}
 #w-retry,#w-leave{display:block;margin:14px auto 0;padding:9px 22px;border-radius:999px;font:600 12px var(--caps);letter-spacing:.12em;text-transform:uppercase}
 #w-retry{border:1.2px solid #efe9dd;color:#efe9dd}
-#w-leave{background:#efe9dd;color:var(--ink);margin-top:22px}
+#w-leave{background:#efe9dd;color:var(--ink);margin-top:14px}
 @media (prefers-reduced-motion:reduce){.wish.note{animation:fadeIn 1.4s ease .4s both!important}.wish.note.leave{animation:fadeOut 1.2s ease forwards!important}}
 #read-wishes{display:inline-block;margin-top:14px;font:600 12px/1 var(--caps);letter-spacing:.1em;text-decoration:underline;text-transform:uppercase}
 @media (max-width:400px){#menu{gap:13px;padding:0 12px;font-size:13px}}
