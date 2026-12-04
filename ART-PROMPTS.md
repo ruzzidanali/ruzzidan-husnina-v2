@@ -20,6 +20,7 @@ In ChatGPT, add "on a transparent background, PNG" to the prompt, or remove the 
 | `kindly-envelope.png` | 1200 x 1000, transparent | the open envelope in the Kindly RSVP section (split into `kindly-env-back` and `kindly-env-front` so the heart and polaroid sit inside; the plain paper under the lace was lengthened to fit the logo) |
 | `polaroid.png` | 800 x 1000, transparent window | the polaroid frame around your RSVP photo |
 | `grass.jpg` | 1440 x 640 | meadow band behind the countdown |
+| `tl-arrival.png`, `tl-rings.png`, `tl-dining.png`, `tl-photo.png`, `tl-car.png` | 1024 x 1024, plain white background | the five Our Timeline drawings (the page blends the white into the cream) |
 | `og.jpg` | 1200 x 630 | the preview picture WhatsApp shows with the link (see README) |
 
 ### Prompts
@@ -54,6 +55,28 @@ The page writes "Nina & Idan" on the napkin and lets the lily show through its s
 
 **grass**
 > Photorealistic wide landscape photo of a wild meadow at dusk, seen from eye level close to the ground. Tall soft green grass fills the whole frame, dotted with small white wildflowers like Queen Anne's lace and baby's breath, some in sharp focus in the middle and the rest softly blurred in front and behind. Muted, slightly dark sage and olive greens, soft diffused light, calm and romantic, gentle film grain. No sky, no horizon, no people, no buildings, no text. Even tone across the image so white text can sit on top. Horizontal 9:4, 1440 x 640.
+
+### Our Timeline drawings
+
+Generate all five in the same ChatGPT chat so the style matches. Start each with the style line, then add the subject.
+
+Style line (same for all five):
+> Hand-drawn ink line illustration in the style of a delicate wedding stationery sketch: thin black fine-liner pen lines of even weight, slightly loose and imperfect like a real pen drawing, no colour, no fill, no shading, no grey, no shadow, pure black lines on a plain pure white background, the drawing centred with generous white space around it, square 1024 x 1024, no text except where stated.
+
+**tl-arrival** (11.00 AM Guests Arrival)
+> [style line] Subject: a small A-frame welcome sign board standing on the ground at a three-quarter angle, its front panel showing a little bunch of wild flowers, with the word "WEDDING" hand-lettered along the top edge of the panel.
+
+**tl-rings** (12.30 PM Arrival of Bride & Groom)
+> [style line] Subject: two interlocking wedding rings hanging from a soft silk ribbon tied in a big loose bow above them, the long ribbon tails curling and flowing down to both sides.
+
+**tl-dining** (1.00 PM Ceremony & Dining)
+> [style line] Subject: a round dinner plate seen from above with a napkin folded and tied across it with a ribbon, a fork on the left, and a knife and spoon on the right, laid out like a formal table setting.
+
+**tl-photo** (1.40 PM Photography Session)
+> [style line] Subject: a vertical photo-booth strip of three frames, each frame a simple cute cartoon of a bride and groom smiling cheek to cheek, the strip slightly tilted and overlapping a small card with a tiny heart drawn on it.
+
+**tl-car** (4.00 PM Farewells)
+> [style line] Subject: a small vintage convertible wedding car at a three-quarter angle, with a bouquet of flowers on the bonnet and a long flowing ribbon or veil trailing from the back of the car.
 
 The page writes the names, "Kindly Rsvp", the monogram and all other text itself, so ask for images without text.
 

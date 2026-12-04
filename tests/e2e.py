@@ -524,6 +524,14 @@ def kindly_text_bigger_and_doily_diamond(b):
     assert fit['dl'] >= fit['el'] + 4 and fit['dr'] <= fit['er'] - 4, fit
     p.close()
 
+@case
+def timeline_icons_take_art(b):
+    p = Page(b); p.pg.goto(URL + '#invite'); p.pg.wait_for_timeout(300)
+    r = p.pg.evaluate("[...document.querySelectorAll('#timeline figure .tl-art')].map(e => [e.dataset.art, getComputedStyle(e).mixBlendMode])")
+    assert [x[0] for x in r] == ['tl-arrival', 'tl-rings', 'tl-dining', 'tl-photo', 'tl-car'], r
+    assert all(x[1] == 'multiply' for x in r), r
+    p.close()
+
 if __name__ == '__main__':
     failed = 0
     with sync_playwright() as pw:
